@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MITRA EDUCATION - Bimbingan Belajar Resmi & Terpercaya</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1E3A8A',
+                            900: '#0F172A',
+                            950: '#090D16',
+                        },
+                        brand: {
+                            blue: '#2563EB',
+                            light: '#EFF6FF',
+                            amber: '#F59E0B',
+                            amberHover: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Mobile-first Safe Area & Native App Feel */
+        body {
+            padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+        }
+        @media (min-width: 1024px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+        .mobile-bottom-nav {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .floating-wa-btn {
+            bottom: calc(5.25rem + env(safe-area-inset-bottom));
+        }
+        @media (min-width: 1024px) {
+            .floating-wa-btn {
+                bottom: 1.5rem;
+            }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Hide scrollbars cleanly on horizontal pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-[#2563EB] selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- PUBLIC VIEW (HALAMAN UTAMA BIMBEL MITRA EDUCATION)                    -->
+    <!-- ===================================================================== -->
+    <div id="public-view" class="min-h-screen flex flex-col">
+        
+        <!-- Top Promo Announcement Bar -->
+        <div class="bg-[#0F172A] text-white text-xs sm:text-sm py-2 px-4 text-center font-medium border-b border-white/10">
+            <span class="inline-flex items-center justify-center gap-2 flex-wrap">
+                <span class="bg-[#F59E0B] text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">Info Resmi</span>
+                <span id="top-bar-text">Pendaftaran Semester Baru Dibuka! Gunakan kode MITRAHEMAT untuk potongan biaya langsung.</span>
+            </span>
+        </div>
+
+        <!-- Sticky Top Header (Desktop, Tablet & Mobile Brand Bar) -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16 md:h-20">
+                    <!-- Brand Logo -->
+                    <a href="#beranda" class="flex items-center gap-3 group min-w-0">
+                        <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1E3A8A] flex items-center justify-center text-white shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform shrink-0">
+                            <i class="fa-solid fa-graduation-cap text-lg md:text-xl text-[#F59E0B]"></i>
+                        </div>
+                        <div class="truncate">
+                            <span id="nav-brand-name" class="font-heading font-extrabold text-base sm:text-lg md:text-xl tracking-tight text-[#0F172A] block leading-none truncate">MITRA EDUCATION</span>
+                            <span id="nav-brand-tagline" class="text-[11px] font-medium text-slate-500 tracking-wide block mt-0.5 truncate">Bimbingan Belajar Resmi & Prestasi</span>
+                        </div>
+                    </a>
+
+                    <!-- Desktop Navigation Links -->
+                    <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                        <a href="#beranda" class="hover:text-[#2563EB] transition-colors">Beranda</a>
+                        <a href="#program" class="hover:text-[#2563EB] transition-colors">Program & Kelas</a>
+                        <a href="#jadwal" class="hover:text-[#2563EB] transition-colors">Jadwal Belajar</a>
+                        <a href="#promo" class="hover:text-[#2563EB] transition-colors flex items-center gap-1.5">
+                            Promo & Voucher <span class="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse"></span>
+                        </a>
+                        <a href="#lokasi" class="hover:text-[#2563EB] transition-colors">Tentang & Lokasi</a>
+                    </nav>
+
+                    <!-- Action Buttons (Cart & Login Admin) -->
+                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                        <!-- Desktop/Tablet Cart Button -->
+                        <button onclick="toggleCartDrawer(true)" class="relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#1E3A8A] transition-all flex items-center gap-2 font-bold text-xs sm:text-sm" aria-label="Keranjang Paket">
+                            <i class="fa-solid fa-bag-shopping text-base text-[#2563EB]"></i>
+                            <span class="hidden sm:inline">Keranjang Paket</span>
+                            <span id="header-cart-badge" class="bg-[#F59E0B] text-slate-950 text-xs font-extrabold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow-sm">0</span>
+                        </button>
+
+                        <!-- Login Admin Button -->
+                        <button onclick="handleAdminAccess()" class="p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200 hover:border-blue-300 bg-white hover:bg-slate-50 text-slate-700 transition-all flex items-center gap-2 text-xs sm:text-sm font-bold" title="Portal Login Admin">
+                            <i class="fa-solid fa-user-shield text-[#2563EB]"></i>
+                            <span id="nav-admin-label">Login Admin</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. HERO SECTION & 4 KARTU STATISTIK -->
+        <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#2563EB] text-white pt-10 pb-16 lg:pt-20 lg:pb-24">
+            <!-- Background Glow Ornaments -->
+            <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-blue-400/20 blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-[#F59E0B]/15 blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Hero Copywriting -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs sm:text-sm font-semibold mb-5 backdrop-blur-sm">
+                            <i class="fa-solid fa-award"></i>
+                            <span id="hero-badge-text">Lembaga Bimbingan Belajar Resmi & Terpercaya</span>
+                        </div>
+                        <h1 id="hero-headline" class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.16] mb-5">
+                            Raih Prestasi Akademik Terbaik & Lolos PTN Impian Bersama Mitra Education
+                        </h1>
+                        <p id="hero-subheadline" class="text-blue-100 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                            Pendampingan belajar interaktif untuk jenjang SD, SMP, SMA, hingga Intensif UTBK-SNBT bersama tentor berpengalaman dengan metode konsep mendalam dan kelas kecil yang kondusif.
+                        </p>
+
+                        <!-- Primary & Secondary CTA -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                            <a href="#program" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#F59E0B] hover:bg-[#D97706] text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>Pilih Paket Les</span>
+                            </a>
+                            <button onclick="openDirectWhatsApp()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base backdrop-blur-sm transition-all flex items-center justify-center gap-2.5">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                                <span>Konsultasi Gratis via WA</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right Highlight Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-7 shadow-2xl">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-2xl bg-[#F59E0B] text-slate-950 flex items-center justify-center font-extrabold text-lg">
+                                        <i class="fa-solid fa-book-open-reader"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-heading font-bold text-base sm:text-lg text-white">Metode Belajar Teruji</h3>
+                                        <p class="text-xs text-blue-200">Kurikulum Merdeka & Nasional</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-400/30">Kuota Terbuka</span>
+                            </div>
+
+                            <div class="space-y-3 mb-6">
+                                <div class="bg-[#0F172A]/60 rounded-2xl p-3.5 border border-white/10 flex items-center gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-blue-500/30 text-blue-200 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-users-rectangle"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs sm:text-sm font-bold text-white">Kelas Kecil Maksimal 8 Siswa</h4>
+                                        <p class="text-[11px] sm:text-xs text-slate-300">Interaksi intensif & pendampingan personal</p>
+                                    </div>
+                                </div>
+                                <div class="bg-[#0F172A]/60 rounded-2xl p-3.5 border border-white/10 flex items-center gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-file-circle-check"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs sm:text-sm font-bold text-white">Modul Eksklusif & Tryout CBT</h4>
+                                        <p class="text-[11px] sm:text-xs text-slate-300">Latihan soal HOTS & evaluasi rapor berkala</p>
+                                    </div>
+                                </div>
+                                <div class="bg-[#0F172A]/60 rounded-2xl p-3.5 border border-white/10 flex items-center gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-house-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs sm:text-sm font-bold text-white">Kelas Tatap Muka, Online & Privat</h4>
+                                        <p class="text-[11px] sm:text-xs text-slate-300">Fleksibel sesuai kebutuhan siswa & orang tua</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="toggleCartDrawer(true)" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-blue-50 text-[#0F172A] font-extrabold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shadow-md">
+                                <span>Formulir Pendaftaran Online</span>
+                                <i class="fa-solid fa-arrow-right text-[#2563EB]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 KARTU STATISTIK PENCAPAIAN (Editable via Admin) -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 mt-12 pt-10 border-t border-white/15">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+                        <div class="w-9 h-9 rounded-xl bg-[#F59E0B]/20 text-[#F59E0B] flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div id="stat-1-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-white">1.250+</div>
+                        <div id="stat-1-label" class="text-xs sm:text-sm text-blue-100 mt-0.5 font-medium">Alumni Lulus PTN/Favorit</div>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-heart-circle-check"></i>
+                        </div>
+                        <div id="stat-2-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-white">98%</div>
+                        <div id="stat-2-label" class="text-xs sm:text-sm text-blue-100 mt-0.5 font-medium">Kepuasan Orang Tua</div>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+                        <div class="w-9 h-9 rounded-xl bg-blue-400/20 text-blue-200 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <div id="stat-3-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-white">45+ Tentor</div>
+                        <div id="stat-3-label" class="text-xs sm:text-sm text-blue-100 mt-0.5 font-medium">Berpengalaman & Ramah</div>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+                        <div class="w-9 h-9 rounded-xl bg-purple-400/20 text-purple-200 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+                        <div id="stat-4-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-white">Maks. 8 Siswa</div>
+                        <div id="stat-4-label" class="text-xs sm:text-sm text-blue-100 mt-0.5 font-medium">Kelas Kecil Lebih Fokus</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. KATALOG PROGRAM & PAKET LES (FILTER & PENCARIAN) -->
+        <section id="program" class="py-14 lg:py-24 bg-[#F8FAFC]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="text-[#2563EB] font-extrabold text-xs uppercase tracking-widest bg-blue-100/80 px-3.5 py-1.5 rounded-full">Katalog Program Belajar</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] mt-3.5">Pilih Paket Les Sesuai Kebutuhan</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">Tambahkan satu atau beberapa paket ke keranjang, terapkan kode promo, lalu kirim formulir pendaftaran langsung ke WhatsApp Admin.</p>
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="w-full lg:w-80 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="program-search-input" oninput="handleProgramSearch(this.value)" placeholder="Cari kelas, mapel, atau jenjang..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 shadow-sm">
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills (Scrollable on Mobile) -->
+                <div id="program-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Program Cards Grid -->
+                <div id="programs-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. JADWAL BELAJAR INTERAKTIF -->
+        <section id="jadwal" class="py-14 lg:py-24 bg-white border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-[#2563EB] font-extrabold text-xs uppercase tracking-widest bg-blue-50 px-3.5 py-1.5 rounded-full">Jadwal & Kuota Kelas</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] mt-3.5">Jadwal Belajar Interaktif</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2">Filter jadwal berdasarkan hari atau jenjang pendidikan, lalu klik <strong>"Ambil Sesi"</strong> untuk mengisi otomatis ke formulir pendaftaran.</p>
+                    </div>
+
+                    <!-- Filter Day & Level Controls -->
+                    <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
+                        <select id="schedule-filter-day" onchange="renderSchedulesSection()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-[#2563EB]">
+                            <option value="Semua">Semua Hari</option>
+                            <option value="Senin">Senin</option>
+                            <option value="Selasa">Selasa</option>
+                            <option value="Rabu">Rabu</option>
+                            <option value="Kamis">Kamis</option>
+                            <option value="Jumat">Jumat</option>
+                            <option value="Sabtu">Sabtu</option>
+                            <option value="Minggu">Minggu</option>
+                        </select>
+                        <select id="schedule-filter-level" onchange="renderSchedulesSection()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-[#2563EB]">
+                            <option value="Semua">Semua Jenjang</option>
+                            <option value="SD">SD</option>
+                            <option value="SMP">SMP</option>
+                            <option value="SMA / UTBK">SMA / UTBK</option>
+                            <option value="Privat / Intensif">Privat / Intensif</option>
+                            <option value="Bahasa Inggris">Bahasa Inggris</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Desktop Table View -->
+                <div class="hidden md:block bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-[#0F172A] text-white text-xs uppercase tracking-wider">
+                                    <th class="py-4 px-6 font-bold">Hari</th>
+                                    <th class="py-4 px-6 font-bold">Jam Belajar</th>
+                                    <th class="py-4 px-6 font-bold">Jenjang</th>
+                                    <th class="py-4 px-6 font-bold">Mata Pelajaran / Program</th>
+                                    <th class="py-4 px-6 font-bold">Tutor & Mode</th>
+                                    <th class="py-4 px-6 font-bold">Kuota / Status</th>
+                                    <th class="py-4 px-6 font-bold text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedule-table-body" class="divide-y divide-slate-100 text-sm">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Mobile Card View (Optimized for iOS & Android) -->
+                <div id="schedule-mobile-cards" class="md:hidden space-y-3.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROMO & VOUCHER MENARIK -->
+        <section id="promo" class="py-14 lg:py-24 bg-gradient-to-b from-blue-50/70 to-[#F8FAFC] border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-amber-800 font-extrabold text-xs uppercase tracking-widest bg-amber-100 px-3.5 py-1.5 rounded-full">Voucher & Potongan Biaya</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] mt-3.5">Promo Spesial Mitra Education</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 max-w-md">Klik <strong>"Salin & Pakai di Keranjang"</strong> untuk langsung mengaktifkan potongan harga pada ringkasan pendaftaran Anda.</p>
+                </div>
+
+                <div id="promos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TENTANG & LOKASI BIMBEL -->
+        <section id="lokasi" class="py-14 lg:py-24 bg-white border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+                    <!-- About & Contact Details -->
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[#2563EB] font-extrabold text-xs uppercase tracking-widest bg-blue-50 px-3.5 py-1.5 rounded-full">Tentang & Lokasi Kami</span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-3.5 mb-3">Pusat Belajar Nyaman & Mudah Dijangkau</h2>
+                            <p id="about-description" class="text-slate-600 text-sm leading-relaxed mb-7">
+                                MITRA EDUCATION berkomitmen menghadirkan bimbingan belajar berkualitas tinggi dengan pendekatan personal, modul terstruktur, serta laporan perkembangan belajar transparan bagi orang tua.
+                            </p>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-[#0F172A] text-sm">Alamat Lengkap</h4>
+                                        <p id="contact-address" class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">Jl. Pendidikan No. 45, Kelurahan Cerdas, Kecamatan Maju, Yogyakarta 55281</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-[#0F172A] text-sm">WhatsApp & Telepon Admin</h4>
+                                        <p id="contact-wa-display" class="text-xs sm:text-sm font-bold text-emerald-700 mt-0.5">+62 812-3456-7890</p>
+                                        <button onclick="openDirectWhatsApp()" class="text-xs font-bold text-[#2563EB] hover:underline mt-1 inline-flex items-center gap-1">
+                                            Chat WhatsApp Langsung <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-[#0F172A] text-sm">Jam Operasional</h4>
+                                        <p id="contact-hours" class="text-xs sm:text-sm text-slate-600 mt-0.5">Senin - Sabtu: 09.00 - 20.30 WIB</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-[#0F172A] text-sm">Email & Instagram</h4>
+                                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                            <span id="contact-email">info@mitraeducation.id</span> &bull; 
+                                            <a id="contact-ig-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-[#2563EB] font-semibold hover:underline">@mitraeducation.id</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps Embed & Direct Action -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="flex-1 min-h-[340px] rounded-3xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 flex flex-col">
+                            <div class="relative flex-1 min-h-[270px] w-full">
+                                <iframe id="google-maps-iframe" src="https://maps.google.com/maps?q=Yogyakarta&t=&z=14&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi Mitra Education"></iframe>
+                            </div>
+                            <div class="bg-[#0F172A] text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <h4 id="map-footer-title" class="font-heading font-bold text-sm truncate">Lokasi Resmi MITRA EDUCATION</h4>
+                                    <p id="map-footer-address" class="text-xs text-slate-300 truncate">Jl. Pendidikan No. 45, Yogyakarta</p>
+                                </div>
+                                <a id="google-maps-link" href="https://maps.google.com/?q=Yogyakarta" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-slate-950 font-extrabold text-xs whitespace-nowrap text-center flex items-center justify-center gap-2 transition-colors">
+                                    <i class="fa-solid fa-diamond-turn-right"></i>
+                                    <span>Buka di Google Maps</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-[#0F172A] text-slate-400 py-10 border-t border-slate-800 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center text-[#F59E0B]">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                        </div>
+                        <div>
+                            <span id="footer-brand-name" class="font-heading font-extrabold text-white text-base block leading-none">MITRA EDUCATION</span>
+                            <span class="text-xs text-slate-400">Bimbingan Belajar Resmi & Prestasi</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-5 text-xs sm:text-sm font-medium">
+                        <a href="#beranda" class="hover:text-white transition-colors">Beranda</a>
+                        <a href="#program" class="hover:text-white transition-colors">Program</a>
+                        <a href="#jadwal" class="hover:text-white transition-colors">Jadwal</a>
+                        <a href="#promo" class="hover:text-white transition-colors">Promo</a>
+                        <a href="#lokasi" class="hover:text-white transition-colors">Lokasi</a>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                    <p>&copy; <span id="current-year">2026</span> <span id="footer-copy-name">MITRA EDUCATION</span>. Seluruh Hak Cipta Dilindungi.</p>
+                    <button onclick="handleAdminAccess()" class="text-slate-300 hover:text-[#F59E0B] transition-colors flex items-center gap-1.5 font-bold">
+                        <i class="fa-solid fa-lock"></i> Login Admin CMS
+                    </button>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating WhatsApp Consultation CTA -->
+        <button onclick="openDirectWhatsApp()" class="floating-wa-btn fixed right-4 sm:right-6 z-40 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-3 rounded-full shadow-xl shadow-emerald-600/30 flex items-center gap-2 font-bold text-xs sm:text-sm transition-transform hover:scale-105" aria-label="Konsultasi WhatsApp">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Chat Admin</span>
+        </button>
+
+        <!-- MOBILE BOTTOM NAVIGATION BAR (iOS & Android Native Experience) -->
+        <nav class="mobile-bottom-nav lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+            <div class="grid grid-cols-5 h-16">
+                <a href="#beranda" class="flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-[#2563EB] active:text-[#2563EB]">
+                    <i class="fa-solid fa-house text-base"></i>
+                    <span class="text-[10px] font-bold">Beranda</span>
+                </a>
+                <a href="#program" class="flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-[#2563EB] active:text-[#2563EB]">
+                    <i class="fa-solid fa-book-open text-base"></i>
+                    <span class="text-[10px] font-bold">Kelas</span>
+                </a>
+                <a href="#jadwal" class="flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-[#2563EB] active:text-[#2563EB]">
+                    <i class="fa-solid fa-calendar-days text-base"></i>
+                    <span class="text-[10px] font-bold">Jadwal</span>
+                </a>
+                <a href="#promo" class="flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-[#2563EB] active:text-[#2563EB]">
+                    <i class="fa-solid fa-ticket text-base"></i>
+                    <span class="text-[10px] font-bold">Promo</span>
+                </a>
+                <button onclick="toggleCartDrawer(true)" class="relative flex flex-col items-center justify-center gap-1 text-[#1E3A8A] font-extrabold">
+                    <div class="relative">
+                        <i class="fa-solid fa-bag-shopping text-base text-[#2563EB]"></i>
+                        <span id="mobile-cart-badge" class="absolute -top-1.5 -right-2.5 bg-[#F59E0B] text-slate-950 text-[9px] font-extrabold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
+                    </div>
+                    <span class="text-[10px] font-extrabold">Keranjang</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OVER KERANJANG PAKET & FORMULIR PENDAFTARAN WHATSAPP            -->
+    <!-- ===================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-[#0F172A]/65 backdrop-blur-sm transition-opacity"></div>
+        
+        <div class="absolute inset-y-0 right-0 max-w-lg w-full bg-white shadow-2xl flex flex-col h-full">
+            <!-- Drawer Header -->
+            <div class="px-5 sm:px-6 py-4 bg-[#0F172A] text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-[#F59E0B] text-slate-950 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg leading-tight">Keranjang & Pendaftaran</h3>
+                        <p class="text-[11px] text-slate-300">Tersimpan otomatis & terhubung ke WhatsApp Admin</p>
+                    </div>
+                </div>
+                <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Tutup Keranjang">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Cart & Registration Form -->
+            <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+                
+                <!-- 1. Selected Packages -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-heading font-extrabold text-xs uppercase tracking-wider text-slate-500">1. Paket Les Dipilih (<span id="cart-count-title">0</span>)</h4>
+                        <button onclick="clearCart()" id="btn-clear-cart" class="text-xs font-bold text-red-600 hover:underline hidden">Kosongkan</button>
+                    </div>
+
+                    <div id="cart-items-container" class="space-y-2.5">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <!-- Voucher Code Input -->
+                    <div class="mt-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Kode Promo / Voucher</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="cart-promo-input" placeholder="Contoh: MITRAHEMAT" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm uppercase font-bold focus:outline-none focus:border-[#2563EB]">
+                            <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E3A8A] text-white text-xs font-bold transition-colors">Terapkan</button>
+                        </div>
+                        <p id="promo-feedback" class="text-xs mt-1.5 hidden"></p>
+                    </div>
+
+                    <!-- Cost Calculation Summary -->
+                    <div class="mt-4 bg-[#EFF6FF] border border-blue-200/80 rounded-2xl p-4 space-y-2">
+                        <div class="flex justify-between text-xs text-slate-600">
+                            <span>Subtotal Paket</span>
+                            <span id="cart-subtotal" class="font-bold text-slate-800">Rp 0</span>
+                        </div>
+                        <div id="cart-discount-row" class="flex justify-between text-xs text-emerald-700 font-bold hidden">
+                            <span>Diskon Voucher (<span id="applied-promo-label"></span>)</span>
+                            <span id="cart-discount-amount">- Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-blue-200">
+                            <span class="font-bold text-xs sm:text-sm text-[#0F172A]">Total Estimasi Biaya</span>
+                            <span id="cart-total" class="font-heading font-extrabold text-lg text-[#2563EB]">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Student Registration Form -->
+                <div class="border-t border-slate-200 pt-6">
+                    <h4 class="font-heading font-extrabold text-xs uppercase tracking-wider text-slate-500 mb-4">2. Formulir Pendaftaran Siswa</h4>
+                    
+                    <form id="wa-registration-form" onsubmit="submitRegistrationToWhatsApp(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Siswa <span class="text-red-500">*</span></label>
+                            <input type="text" id="reg-name" required placeholder="Masukkan nama lengkap siswa" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#2563EB]">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Jenjang / Kelas Sekolah <span class="text-red-500">*</span></label>
+                                <select id="reg-grade" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#2563EB]">
+                                    <option value="">Pilih Kelas...</option>
+                                    <option value="SD (Kelas 1 - 3)">SD (Kelas 1 - 3)</option>
+                                    <option value="SD (Kelas 4 - 6)">SD (Kelas 4 - 6)</option>
+                                    <option value="SMP (Kelas 7 - 9)">SMP (Kelas 7 - 9)</option>
+                                    <option value="SMA (Kelas 10 - 11)">SMA (Kelas 10 - 11)</option>
+                                    <option value="SMA Kelas 12 / Alumni (UTBK)">SMA Kelas 12 / UTBK</option>
+                                    <option value="Umum / Bahasa Inggris">Umum / Bahasa Inggris</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp Siswa / Ortu <span class="text-red-500">*</span></label>
+                                <input type="tel" id="reg-phone" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#2563EB]">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Asal Sekolah <span class="text-red-500">*</span></label>
+                            <input type="text" id="reg-school" required placeholder="Contoh: SMP Negeri 1 / SMA Negeri 3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#2563EB]">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Pilihan Hari / Sesi yang Diinginkan</label>
+                            <input type="text" id="reg-schedule" placeholder="Contoh: Senin & Rabu (16.00 - 17.30 WIB)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#2563EB]">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
+                            <textarea id="reg-notes" rows="2" placeholder="Mata pelajaran fokus, permintaan guru privat ke rumah, dll." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#2563EB]"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Kirim Pendaftaran ke WhatsApp Admin</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL KONFIRMASI & PRATINJAU PESAN WHATSAPP                           -->
+    <!-- ===================================================================== -->
+    <div id="wa-preview-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+        <div onclick="closeWaPreviewModal()" class="absolute inset-0 bg-[#0F172A]/75 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 z-10">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h3 class="font-heading font-extrabold text-lg sm:text-xl text-center text-[#0F172A]">Data Pendaftaran Tersimpan!</h3>
+            <p class="text-xs text-slate-500 text-center mt-1 mb-4">Pendaftaran Anda telah tercatat di sistem kami dan siap diteruskan ke WhatsApp Admin.</p>
+            
+            <div class="bg-slate-100 rounded-2xl p-3.5 border border-slate-200 max-h-48 overflow-y-auto mb-4">
+                <pre id="wa-preview-text" class="text-xs text-slate-700 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <a id="wa-direct-anchor" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Lanjutkan ke WhatsApp Admin
+                </a>
+                <button onclick="copyWaMessage()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+                    <i class="fa-regular fa-copy mr-1"></i> Salin Format Pesan
+                </button>
+                <button onclick="closeWaPreviewModal()" class="w-full py-2 text-xs font-semibold text-slate-500 hover:text-slate-800">
+                    Selesai & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL LOGIN ADMIN (USERNAME & PASSWORD AUTHENTICATION)                -->
+    <!-- ===================================================================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+        <div onclick="closeAdminLoginModal()" class="absolute inset-0 bg-[#0F172A]/75 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-slate-200 z-10">
+            <button onclick="closeAdminLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-[#1E3A8A] text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h3 class="font-heading font-extrabold text-xl text-[#0F172A]">Login Admin CMS</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-5">Masuk untuk mengelola pendaftar, program kelas, jadwal, promo, dan profil bimbel.</p>
+
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Username Admin</label>
+                    <input type="text" id="admin-username-input" required placeholder="admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#2563EB]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password Admin</label>
+                    <input type="password" id="admin-password-input" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#2563EB]">
+                    <div class="text-[11px] text-[#1E3A8A] bg-[#EFF6FF] border border-blue-200/70 px-3 py-2 rounded-xl mt-2.5">
+                        <span class="font-bold block"><i class="fa-solid fa-key mr-1"></i> Akun Demo Pemilik:</span>
+                        Username: <code class="font-bold">admin</code> &bull; Password: <code class="font-bold">mitra2026</code>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1E3A8A] text-white font-bold text-sm transition-colors shadow-md">
+                    Masuk Dashboard Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADMIN DASHBOARD CMS FULL-SCREEN VIEW (5 TAB MANAJEMEN LENGKAP)        -->
+    <!-- ===================================================================== -->
+    <div id="admin-view" class="hidden min-h-screen bg-slate-100 flex-col pb-12">
+        <!-- Admin Top Navbar -->
+        <header class="bg-[#0F172A] text-white sticky top-0 z-40 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-[#F59E0B] text-slate-950 flex items-center justify-center font-extrabold shrink-0">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div class="truncate">
+                        <span class="font-heading font-extrabold text-sm sm:text-base block leading-none truncate">DASHBOARD ADMIN CMS</span>
+                        <span class="text-[11px] text-amber-300 block mt-0.5 truncate">Pengelola Bisnis MITRA EDUCATION</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="switchToPublicView()" class="px-3 sm:px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Lihat Web</span>
+                    </button>
+                    <button onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-red-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors" title="Keluar Mode Admin">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Main Content -->
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+            
+            <!-- Database & Developer Tools Bar -->
+            <div class="bg-white rounded-2xl p-4 mb-6 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                    <p class="text-xs text-slate-600">Database aktif (<code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-[#0F172A]">localStorage</code>). Perubahan langsung tampil di halaman utama.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button onclick="exportDataJSON()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-download text-[#2563EB]"></i> Export Backup (.JSON)
+                    </button>
+                    <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-upload text-emerald-600"></i> Import Restore (.JSON)
+                        <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+                    </label>
+                    <button onclick="confirmResetDefault()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Awal
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5 Navigation Tabs (Scrollable horizontally on mobile) -->
+            <div class="flex overflow-x-auto no-scrollbar gap-2 mb-6 pb-1">
+                <button onclick="switchAdminTab('overview')" id="tab-btn-overview" class="admin-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 bg-[#0F172A] text-white shadow-sm">
+                    <i class="fa-solid fa-chart-pie"></i> Ringkasan & Pendaftar
+                    <span id="admin-leads-badge" class="bg-[#F59E0B] text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+                <button onclick="switchAdminTab('programs')" id="tab-btn-programs" class="admin-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-50 border border-slate-200">
+                    <i class="fa-solid fa-book"></i> Program & Paket Les
+                </button>
+                <button onclick="switchAdminTab('schedules')" id="tab-btn-schedules" class="admin-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-50 border border-slate-200">
+                    <i class="fa-solid fa-calendar-days"></i> Jadwal Belajar
+                </button>
+                <button onclick="switchAdminTab('promos')" id="tab-btn-promos" class="admin-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-50 border border-slate-200">
+                    <i class="fa-solid fa-tags"></i> Promo & Voucher
+                </button>
+                <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-50 border border-slate-200">
+                    <i class="fa-solid fa-gear"></i> Profil, Lokasi & Akun
+                </button>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- TAB 1: RINGKASAN & DATA PENDAFTAR (LEADS)                       -->
+            <!-- =============================================================== -->
+            <div id="admin-tab-overview" class="admin-tab-content space-y-6">
+                <!-- Admin Summary Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="text-xs font-bold text-slate-500">Total Pendaftar Masuk</span>
+                        <div id="dash-stat-leads" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">0</div>
+                        <span class="text-[11px] text-emerald-600 font-semibold">Dari formulir keranjang WA</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="text-xs font-bold text-slate-500">Menunggu Konfirmasi</span>
+                        <div id="dash-stat-pending" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#F59E0B] mt-1">0</div>
+                        <span class="text-[11px] text-slate-500">Perlu segera di-follow up</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="text-xs font-bold text-slate-500">Program Kelas Aktif</span>
+                        <div id="dash-stat-programs" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#2563EB] mt-1">0</div>
+                        <span class="text-[11px] text-slate-500">Tampil di katalog utama</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="text-xs font-bold text-slate-500">Promo / Voucher Aktif</span>
+                        <div id="dash-stat-promos" class="font-heading text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">0</div>
+                        <span class="text-[11px] text-slate-500">Siap digunakan siswa</span>
+                    </div>
+                </div>
+
+                <!-- Leads / Registrations Management List -->
+                <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h2 class="font-heading font-extrabold text-lg sm:text-xl text-[#0F172A]">Data Pendaftar Siswa Masuk</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Kelola status pendaftaran siswa dan hubungi kembali via WhatsApp dengan 1 klik.</p>
+                        </div>
+                        <select id="leads-filter-status" onchange="renderAdminLeads()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">
+                            <option value="Semua">Semua Status</option>
+                            <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                            <option value="Dihubungi">Dihubungi</option>
+                            <option value="Aktif Belajar">Aktif Belajar</option>
+                        </select>
+                    </div>
+
+                    <div id="admin-leads-container" class="space-y-4">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- TAB 2: KELOLA PROGRAM & PAKET LES (CRUD)                        -->
+            <!-- =============================================================== -->
+            <div id="admin-tab-programs" class="admin-tab-content hidden space-y-6">
+                <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 id="program-form-title" class="font-heading font-extrabold text-lg sm:text-xl text-[#0F172A]">Tambah Program / Paket Les Baru</h2>
+                        <button type="button" id="btn-cancel-edit-program" onclick="resetProgramForm()" class="hidden text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg">Batal Edit</button>
+                    </div>
+
+                    <form onsubmit="saveProgramItem(event)" class="space-y-4">
+                        <input type="hidden" id="prog-id">
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Program / Paket Les <span class="text-red-500">*</span></label>
+                                <input type="text" id="prog-name" required placeholder="Contoh: Paket Reguler SMP (Matematika, IPA, B. Inggris)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Jenjang / Kategori <span class="text-red-500">*</span></label>
+                                <select id="prog-level" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                    <option value="SD">SD</option>
+                                    <option value="SMP">SMP</option>
+                                    <option value="SMA / UTBK">SMA / UTBK</option>
+                                    <option value="Privat / Intensif">Privat / Intensif</option>
+                                    <option value="Bahasa Inggris">Bahasa Inggris</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Harga Normal (Rp) <span class="text-red-500">*</span></label>
+                                <input type="number" id="prog-price" required min="0" placeholder="450000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Harga Promo (Opsional)</label>
+                                <input type="number" id="prog-promo-price" min="0" placeholder="380000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Durasi / Satuan Pertemuan</label>
+                                <input type="text" id="prog-unit" required value="/ bulan (12x pertemuan)" placeholder="/ bulan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Badge Unggulan (Opsional)</label>
+                                <input type="text" id="prog-badge" placeholder="Terlaris / Promo / Favorit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Program <span class="text-red-500">*</span></label>
+                            <textarea id="prog-desc" rows="2" required placeholder="Jelaskan fokus pembelajaran, target nilai, dan keunggulan program ini..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Daftar Fasilitas (Pisahkan dengan koma) <span class="text-red-500">*</span></label>
+                            <input type="text" id="prog-features" required placeholder="Pertemuan 3x seminggu, Modul Cetak Lengkap, Tryout CBT Bulanan, Gratis Klinik PR" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+
+                        <div class="flex justify-end pt-2">
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1E3A8A] text-white font-bold text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> <span id="program-submit-label">Simpan Program Kelas</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="font-heading font-bold text-lg text-[#0F172A] mb-4">Daftar Program & Paket Les</h3>
+                    <div id="admin-programs-list" class="grid md:grid-cols-2 gap-4">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- TAB 3: KELOLA JADWAL BELAJAR (CRUD)                             -->
+            <!-- =============================================================== -->
+            <div id="admin-tab-schedules" class="admin-tab-content hidden space-y-6">
+                <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 id="schedule-form-title" class="font-heading font-extrabold text-lg sm:text-xl text-[#0F172A]">Tambah Jadwal Belajar</h2>
+                        <button type="button" id="btn-cancel-edit-schedule" onclick="resetScheduleForm()" class="hidden text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">Batal Edit</button>
+                    </div>
+
+                    <form onsubmit="saveScheduleItem(event)" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <input type="hidden" id="sched-id">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Hari Belajar <span class="text-red-500">*</span></label>
+                            <input type="text" id="sched-days" required placeholder="Contoh: Senin & Rabu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Jam Mulai - Selesai <span class="text-red-500">*</span></label>
+                            <input type="text" id="sched-time" required placeholder="Contoh: 15.30 - 17.00 WIB" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Jenjang <span class="text-red-500">*</span></label>
+                            <select id="sched-level" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                <option value="SD">SD</option>
+                                <option value="SMP">SMP</option>
+                                <option value="SMA / UTBK">SMA / UTBK</option>
+                                <option value="Privat / Intensif">Privat / Intensif</option>
+                                <option value="Bahasa Inggris">Bahasa Inggris</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran / Program <span class="text-red-500">*</span></label>
+                            <input type="text" id="sched-subject" required placeholder="Contoh: Matematika, IPA & B. Inggris" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tutor & Ruangan/Mode <span class="text-red-500">*</span></label>
+                            <input type="text" id="sched-tutor" required placeholder="Contoh: Kak Andi • Ruang Edelweiss (Offline)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kuota / Status Kursi <span class="text-red-500">*</span></label>
+                            <input type="text" id="sched-quota" required placeholder="Contoh: Tersisa 3 Kursi / Penuh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-2">
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1E3A8A] text-white font-bold text-sm">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> <span id="schedule-submit-label">Simpan Jadwal</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="font-heading font-bold text-lg text-[#0F172A] mb-4">Daftar Jadwal Belajar</h3>
+                    <div id="admin-schedules-list" class="space-y-3">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- TAB 4: KELOLA PROMO & VOUCHER (CRUD)                            -->
+            <!-- =============================================================== -->
+            <div id="admin-tab-promos" class="admin-tab-content hidden space-y-6">
+                <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 id="promo-form-title" class="font-heading font-extrabold text-lg sm:text-xl text-[#0F172A]">Tambah Promo & Voucher Baru</h2>
+                        <button type="button" id="btn-cancel-edit-promo" onclick="resetPromoForm()" class="hidden text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">Batal Edit</button>
+                    </div>
+
+                    <form onsubmit="savePromoItem(event)" class="space-y-4">
+                        <input type="hidden" id="promo-id">
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Promo <span class="text-red-500">*</span></label>
+                                <input type="text" id="promo-title" required placeholder="Contoh: Promo Masuk Sekolah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Kode Voucher <span class="text-red-500">*</span></label>
+                                <input type="text" id="promo-code" required placeholder="MITRAHEMAT" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase font-mono font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Tipe Diskon <span class="text-red-500">*</span></label>
+                                <select id="promo-type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                    <option value="nominal">Potongan Nominal (Rp)</option>
+                                    <option value="percent">Persentase (%)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nilai Diskon <span class="text-red-500">*</span></label>
+                                <input type="number" id="promo-value" required min="1" placeholder="50000 atau 15" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Promo <span class="text-red-500">*</span></label>
+                                <input type="text" id="promo-desc" required placeholder="Potongan biaya pendaftaran langsung untuk semua program kelas." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Masa Berlaku <span class="text-red-500">*</span></label>
+                                <input type="text" id="promo-valid" required placeholder="Berlaku s.d. Akhir Bulan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="promo-active" checked class="w-4 h-4 rounded text-emerald-600">
+                                <span>Status Promo Aktif (Tampilkan & Bisa Diklaim di Keranjang)</span>
+                            </label>
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1E3A8A] text-white font-bold text-sm">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> <span id="promo-submit-label">Simpan Promo</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="font-heading font-bold text-lg text-[#0F172A] mb-4">Daftar Promo & Voucher</h3>
+                    <div id="admin-promos-list" class="grid md:grid-cols-2 gap-4">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- TAB 5: PENGATURAN PROFIL BIMBEL, LOKASI & AKUN ADMIN            -->
+            <!-- =============================================================== -->
+            <div id="admin-tab-settings" class="admin-tab-content hidden space-y-6">
+                <form onsubmit="saveGeneralSettings(event)" class="space-y-6">
+                    <!-- Identitas & Hero -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                        <h2 class="font-heading font-extrabold text-lg sm:text-xl text-[#0F172A]">1. Profil Bimbel & Konten Halaman Utama</h2>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Bimbingan Belajar</label>
+                                <input type="text" id="set-brand-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Tagline Singkat</label>
+                                <input type="text" id="set-tagline" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Teks Pengumuman Top Bar</label>
+                            <input type="text" id="set-top-bar" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Headline Hero Utama</label>
+                                <textarea id="set-hero-headline" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Hero (Subheadline)</label>
+                                <textarea id="set-hero-subheadline" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 4 Statistik Pencapaian -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2">4 Kartu Statistik Pencapaian</label>
+                            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                <div class="space-y-1.5">
+                                    <input type="text" id="set-stat1-val" required placeholder="1.250+" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold">
+                                    <input type="text" id="set-stat1-label" required placeholder="Alumni Lulus PTN/Favorit" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <input type="text" id="set-stat2-val" required placeholder="98%" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold">
+                                    <input type="text" id="set-stat2-label" required placeholder="Kepuasan Orang Tua" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <input type="text" id="set-stat3-val" required placeholder="45+ Tentor" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold">
+                                    <input type="text" id="set-stat3-label" required placeholder="Berpengalaman & Ramah" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <input type="text" id="set-stat4-val" required placeholder="Maks. 8 Siswa" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold">
+                                    <input type="text" id="set-stat4-label" required placeholder="Kelas Kecil Lebih Fokus" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kontak WhatsApp & Lokasi Google Maps -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                        <h2 class="font-heading font-extrabold text-lg sm:text-xl text-[#0F172A]">2. Kontak WhatsApp Admin & Lokasi Google Maps</h2>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Admin (Format: 628...)</label>
+                                <input type="text" id="set-wa-number" required placeholder="6281234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold">
+                                <p class="text-[11px] text-slate-500 mt-1">Wajib awalan <strong>62</strong> tanpa + atau spasi.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Email Resmi</label>
+                                <input type="email" id="set-email" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Username Instagram</label>
+                                <input type="text" id="set-instagram" required placeholder="@mitraeducation.id" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap Bimbel</label>
+                                <textarea id="set-address" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Jam Operasional</label>
+                                <input type="text" id="set-hours" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                <label class="block text-xs font-bold text-slate-700 mt-3 mb-1">Deskripsi Tentang Kami</label>
+                                <textarea id="set-about" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Link Tombol "Buka di Google Maps"</label>
+                                <input type="url" id="set-maps-url" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">URL Embed Peta Google Maps (Iframe src)</label>
+                                <input type="url" id="set-maps-embed" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Akun Admin -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                        <h2 class="font-heading font-extrabold text-lg sm:text-xl text-[#0F172A]">3. Keamanan & Kredensial Login Admin</h2>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Username Admin Baru</label>
+                                <input type="text" id="set-admin-user" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Password Admin Baru</label>
+                                <input type="text" id="set-admin-pass" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono">
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 flex justify-end">
+                            <button type="submit" class="px-7 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1E3A8A] text-white font-extrabold text-sm shadow-md flex items-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan Seluruh Pengaturan
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="custom-confirm-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+        <div onclick="closeConfirmModal()" class="absolute inset-0 bg-[#0F172A]/75 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 z-10 text-center">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xl mx-auto mb-3">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h4 id="confirm-modal-title" class="font-heading font-bold text-lg text-[#0F172A]">Konfirmasi Tindakan</h4>
+            <p id="confirm-modal-desc" class="text-xs text-slate-600 mt-1.5 mb-5">Apakah Anda yakin ingin melanjutkan?</p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Batal</button>
+                <button id="confirm-modal-yes-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODULAR JAVASCRIPT APPLICATION ENGINE                                 -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- 1. DATABASE KEYS & DEFAULT BUSINESS DATA ---
+        const CMS_STORAGE_KEY = 'mitra_edu_cms_db_v2';
+        const CART_STORAGE_KEY = 'mitra_edu_cart_v2';
+        const LEADS_STORAGE_KEY = 'mitra_edu_registrations';
+        const AUTH_SESSION_KEY = 'mitra_edu_admin_session';
+
+        const DEFAULT_CMS_DATA = {
+            auth: {
+                username: 'admin',
+                password: 'mitra2026'
+            },
+            settings: {
+                brandName: 'MITRA EDUCATION',
+                tagline: 'Bimbingan Belajar Resmi & Prestasi',
+                topBarText: 'Pendaftaran Semester Baru Dibuka! Gunakan kode MITRAHEMAT untuk potongan biaya langsung.',
+                heroHeadline: 'Raih Prestasi Akademik Terbaik & Lolos PTN Impian Bersama Mitra Education',
+                heroSubheadline: 'Pendampingan belajar interaktif untuk jenjang SD, SMP, SMA, hingga Intensif UTBK-SNBT bersama tentor berpengalaman dengan metode konsep mendalam dan kelas kecil yang kondusif.',
+                stat1Val: '1.250+',
+                stat1Label: 'Alumni Lulus PTN/Favorit',
+                stat2Val: '98%',
+                stat2Label: 'Kepuasan Orang Tua',
+                stat3Val: '45+ Tentor',
+                stat3Label: 'Berpengalaman & Ramah',
+                stat4Val: 'Maks. 8 Siswa',
+                stat4Label: 'Kelas Kecil Lebih Fokus',
+                waNumber: '6281234567890',
+                email: 'info@mitraeducation.id',
+                instagram: '@mitraeducation.id',
+                address: 'Jl. Pendidikan No. 45, Kelurahan Cerdas, Kecamatan Maju, Yogyakarta 55281',
+                hours: 'Senin - Sabtu: 09.00 - 20.30 WIB',
+                about: 'MITRA EDUCATION berkomitmen menghadirkan bimbingan belajar berkualitas tinggi dengan pendekatan personal, modul terstruktur, serta laporan perkembangan belajar transparan bagi orang tua.',
+                mapsUrl: 'https://maps.google.com/?q=Yogyakarta',
+                mapsEmbed: 'https://maps.google.com/maps?q=Yogyakarta&t=&z=14&ie=UTF8&iwloc=&output=embed'
+            },
+            programs: [
+                {
+                    id: 'prog-sd-1',
+                    name: 'Paket Reguler SD (Kelas 1 - 6)',
+                    level: 'SD',
+                    price: 350000,
+                    promoPrice: 295000,
+                    unit: '/ bulan (12x pertemuan)',
+                    badge: 'Favorit SD',
+                    desc: 'Pendampingan menyeluruh Matematika, Bahasa Indonesia, IPAS, dan Bahasa Inggris dengan metode belajar visual yang menyenangkan.',
+                    features: ['Pertemuan 3x seminggu (90 menit)', 'Bantuan PR & Persiapan Ulangan Harian', 'Modul Cetak & Lembar Latihan', 'Laporan Perkembangan Bulanan']
+                },
+                {
+                    id: 'prog-smp-1',
+                    name: 'Paket Reguler SMP (Kelas 7 - 9)',
+                    level: 'SMP',
+                    price: 450000,
+                    promoPrice: 380000,
+                    unit: '/ bulan (12x pertemuan)',
+                    badge: 'Terlaris',
+                    desc: 'Pemantapan konsep Matematika, IPA Terpadu, dan Bahasa Inggris serta persiapan Asesmen Nasional & ujian sekolah.',
+                    features: ['Pertemuan 3x seminggu (90 menit)', 'Klinik PR Gratis Setiap Hari', 'Tryout CBT Berkala', 'Maksimal 8 Siswa per Kelas']
+                },
+                {
+                    id: 'prog-sma-1',
+                    name: 'Intensif SMA & Persiapan UTBK-SNBT',
+                    level: 'SMA / UTBK',
+                    price: 650000,
+                    promoPrice: 550000,
+                    unit: '/ bulan (16x pertemuan)',
+                    badge: 'Terlaris',
+                    desc: 'Fokus penguasaan Penalaran Umum, Literasi, Kuantitatif, serta mata pelajaran peminatan untuk lolos PTN impian.',
+                    features: ['Pertemuan 4x seminggu + Bedah Soal', 'Simulasi Tryout UTBK Sistem IRT', 'Konsultasi Pemilihan Jurusan PTN', 'Akses Bank Soal Digital 24 Jam']
+                },
+                {
+                    id: 'prog-prv-1',
+                    name: 'Les Privat Guru Datang ke Rumah',
+                    level: 'Privat / Intensif',
+                    price: 800000,
+                    promoPrice: 0,
+                    unit: '/ paket (8x pertemuan)',
+                    badge: 'Eksklusif',
+                    desc: 'Belajar eksklusif 1-on-1 di rumah siswa (SD/SMP/SMA) atau Online. Jadwal dan mata pelajaran bebas disesuaikan kebutuhan.',
+                    features: ['1 Tentor Khusus 1 Siswa', 'Jadwal Fleksibel Sesuai Permintaan', 'Bebas Pilih Mata Pelajaran', 'Evaluasi Personal Setiap Sesi']
+                },
+                {
+                    id: 'prog-eng-1',
+                    name: 'English Active & Conversation Club',
+                    level: 'Bahasa Inggris',
+                    price: 400000,
+                    promoPrice: 325000,
+                    unit: '/ bulan (8x pertemuan)',
+                    badge: 'Promo',
+                    desc: 'Program khusus melatih keberanian berbicara (Speaking), Grammar praktis, dan persiapan TOEFL Junior/ITP.',
+                    features: ['Pertemuan 2x seminggu', 'Interactive Speaking & Roleplay', 'Sertifikat Kelulusan Level', 'Audio & Video Learning Kit']
+                }
+            ],
+            schedules: [
+                { id: 'sch-1', days: 'Senin & Rabu', time: '15.30 - 17.00 WIB', level: 'SD', subject: 'Matematika, IPAS & B. Indonesia', tutor: 'Kak Rina • Ruang Ki Hajar (Offline)', quota: 'Tersisa 3 Kursi' },
+                { id: 'sch-2', days: 'Selasa & Kamis', time: '16.00 - 17.30 WIB', level: 'SMP', subject: 'Matematika, IPA & B. Inggris', tutor: 'Kak Dimas • Ruang Kartini (Offline)', quota: 'Tersisa 2 Kursi' },
+                { id: 'sch-3', days: 'Senin, Rabu & Jumat', time: '18.30 - 20.00 WIB', level: 'SMA / UTBK', subject: 'Penalaran Umum, Kuantitatif & Literasi', tutor: 'Kak Fadli • Ruang Habibie (Offline)', quota: 'Tersisa 4 Kursi' },
+                { id: 'sch-4', days: 'Sabtu', time: '09.30 - 11.30 WIB', level: 'Bahasa Inggris', subject: 'English Conversation & Grammar', tutor: 'Miss Sarah • Aula Multimedia / Zoom', quota: 'Tersisa 5 Kursi' },
+                { id: 'sch-5', days: 'Senin - Minggu', time: 'Fleksibel (14.00 - 20.00)', level: 'Privat / Intensif', subject: 'Semua Mata Pelajaran (1-on-1)', tutor: 'Tim Tentor Privat • Rumah / Online', quota: 'Tersedia' }
+            ],
+            promos: [
+                {
+                    id: 'prm-1',
+                    title: 'Promo Pendaftaran Semester Baru',
+                    code: 'MITRAHEMAT',
+                    type: 'nominal',
+                    value: 50000,
+                    desc: 'Potongan langsung Rp 50.000 untuk pendaftaran semua paket kelas reguler maupun intensif.',
+                    validUntil: 'Berlaku s.d. Akhir Bulan Ini',
+                    active: true
+                },
+                {
+                    id: 'prm-2',
+                    title: 'Promo Daftar Bareng Teman',
+                    code: 'DAFTARBARENG',
+                    type: 'percent',
+                    value: 15,
+                    desc: 'Diskon 15% dari total biaya paket untuk pendaftaran bersama teman atau saudara.',
+                    validUntil: 'Kuota Terbatas 25 Siswa',
+                    active: true
+                },
+                {
+                    id: 'prm-3',
+                    title: 'Beasiswa Prestasi Rapor',
+                    code: 'JUARAKELAS',
+                    type: 'nominal',
+                    value: 75000,
+                    desc: 'Potongan Rp 75.000 bagi siswa peringkat 1-5 di kelas dengan menunjukkan foto rapor.',
+                    validUntil: 'Berlaku Sepanjang Semester',
+                    active: true
+                }
+            ]
+        };
+
+        // --- 2. STATE INITIALIZATION ---
+        let cmsData = loadCmsData();
+        let cart = loadCartData();
+        let registrations = loadRegistrationsData();
+        let selectedProgramCategory = 'Semua';
+        let programSearchQuery = '';
+        let appliedPromo = null;
+        let isAdminLoggedIn = sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+        let lastGeneratedWaMessage = '';
+
+        function loadCmsData() {
+            try {
+                const raw = localStorage.getItem(CMS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        auth: { ...DEFAULT_CMS_DATA.auth, ...(parsed.auth || {}) },
+                        settings: { ...DEFAULT_CMS_DATA.settings, ...(parsed.settings || {}) },
+                        programs: Array.isArray(parsed.programs) ? parsed.programs : DEFAULT_CMS_DATA.programs,
+                        schedules: Array.isArray(parsed.schedules) ? parsed.schedules : DEFAULT_CMS_DATA.schedules,
+                        promos: Array.isArray(parsed.promos) ? parsed.promos : DEFAULT_CMS_DATA.promos
+                    };
+                }
+            } catch (e) {
+                console.error('Error loading CMS data:', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_CMS_DATA));
+        }
+
+        function saveCmsData() {
+            try {
+                localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(cmsData));
+                renderPublicView();
+            } catch (e) {
+                showToast('Gagal menyimpan perubahan ke database lokal.', 'error');
+            }
+        }
+
+        function loadCartData() {
+            try {
+                const raw = localStorage.getItem(CART_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCartData() {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+            renderCart();
+        }
+
+        function loadRegistrationsData() {
+            try {
+                const raw = localStorage.getItem(LEADS_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRegistrationsData() {
+            localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(registrations));
+            if (isAdminLoggedIn) {
+                renderAdminOverview();
+            }
+        }
+
+        // --- 3. UTILITY HELPERS ---
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        function formatDisplayPhone(waNumber) {
+            const clean = String(waNumber || '').replace(/\D/g, '');
+            if (clean.startsWith('62')) {
+                const rest = clean.slice(2);
+                return '+62 ' + rest.replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3');
+            }
+            return clean;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-[#0F172A] text-white border-emerald-500',
+                error: 'bg-red-600 text-white border-red-900',
+                info: 'bg-[#1E3A8A] text-white border-[#F59E0B]'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-white',
+                info: 'fa-circle-info text-[#F59E0B]'
+            };
+
+            toast.className = `toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border-l-4 ${styles[type] || styles.success}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type] || icons.success} text-base shrink-0"></i>
+                <span class="text-xs sm:text-sm font-medium leading-snug">${message}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // --- 4. PUBLIC WEBSITE RENDERERS ---
+        function renderPublicView() {
+            const s = cmsData.settings;
+            document.title = `${s.brandName} - ${s.tagline}`;
+
+            // Header & Top Bar
+            document.getElementById('top-bar-text').textContent = s.topBarText;
+            document.getElementById('nav-brand-name').textContent = s.brandName;
+            document.getElementById('nav-brand-tagline').textContent = s.tagline;
+            document.getElementById('footer-brand-name').textContent = s.brandName;
+            document.getElementById('footer-copy-name').textContent = s.brandName;
+
+            // Hero & 4 Statistics Cards
+            document.getElementById('hero-headline').textContent = s.heroHeadline;
+            document.getElementById('hero-subheadline').textContent = s.heroSubheadline;
+            document.getElementById('stat-1-val').textContent = s.stat1Val;
+            document.getElementById('stat-1-label').textContent = s.stat1Label;
+            document.getElementById('stat-2-val').textContent = s.stat2Val;
+            document.getElementById('stat-2-label').textContent = s.stat2Label;
+            document.getElementById('stat-3-val').textContent = s.stat3Val;
+            document.getElementById('stat-3-label').textContent = s.stat3Label;
+            document.getElementById('stat-4-val').textContent = s.stat4Val;
+            document.getElementById('stat-4-label').textContent = s.stat4Label;
+
+            // About, Contact & Google Maps
+            document.getElementById('about-description').textContent = s.about;
+            document.getElementById('contact-address').textContent = s.address;
+            document.getElementById('contact-wa-display').textContent = formatDisplayPhone(s.waNumber);
+            document.getElementById('contact-hours').textContent = s.hours;
+            document.getElementById('contact-email').textContent = s.email;
+            
+            const igHandle = s.instagram.startsWith('@') ? s.instagram : '@' + s.instagram;
+            const igClean = igHandle.replace('@', '');
+            const igLink = document.getElementById('contact-ig-link');
+            igLink.textContent = igHandle;
+            igLink.href = `https://instagram.com/${igClean}`;
+
+            document.getElementById('map-footer-title').textContent = `Lokasi Resmi ${s.brandName}`;
+            document.getElementById('map-footer-address').textContent = s.address;
+            document.getElementById('google-maps-link').href = s.mapsUrl;
+            const iframe = document.getElementById('google-maps-iframe');
+            if (iframe.src !== s.mapsEmbed) {
+                iframe.src = s.mapsEmbed;
+            }
+
+            // Admin button label
+            document.getElementById('nav-admin-label').textContent = isAdminLoggedIn ? 'Dashboard Admin' : 'Login Admin';
+
+            renderProgramFilters();
+            renderProgramsGrid();
+            renderSchedulesSection();
+            renderPromosGrid();
+            renderCart();
+        }
+
+        function renderProgramFilters() {
+            const defaultOrder = ['Semua', 'SD', 'SMP', 'SMA / UTBK', 'Privat / Intensif', 'Bahasa Inggris'];
+            const dynamicLevels = cmsData.programs.map(p => p.level);
+            const categories = [...new Set([...defaultOrder, ...dynamicLevels])];
+            
+            if (!categories.includes(selectedProgramCategory)) {
+                selectedProgramCategory = 'Semua';
+            }
+
+            const container = document.getElementById('program-filters');
+            container.innerHTML = categories.map(cat => {
+                const active = cat === selectedProgramCategory;
+                return `
+                    <button onclick="setProgramCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+                        active 
+                        ? 'bg-[#0F172A] text-white shadow-md shadow-slate-900/15' 
+                        : 'bg-white text-slate-600 hover:bg-blue-50 hover:text-[#2563EB] border border-slate-200'
+                    }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setProgramCategory(cat) {
+            selectedProgramCategory = cat;
+            renderProgramFilters();
+            renderProgramsGrid();
+        }
+
+        function handleProgramSearch(val) {
+            programSearchQuery = val.trim().toLowerCase();
+            renderProgramsGrid();
+        }
+
+        function renderProgramsGrid() {
+            const grid = document.getElementById('programs-grid');
+            const filtered = cmsData.programs.filter(p => {
+                const matchCat = selectedProgramCategory === 'Semua' || p.level === selectedProgramCategory;
+                const matchQuery = !programSearchQuery || 
+                    p.name.toLowerCase().includes(programSearchQuery) ||
+                    p.level.toLowerCase().includes(programSearchQuery) ||
+                    p.desc.toLowerCase().includes(programSearchQuery) ||
+                    p.features.some(f => f.toLowerCase().includes(programSearchQuery));
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 px-4 bg-white rounded-3xl border border-slate-200">
+                        <i class="fa-solid fa-magnifying-glass text-2xl text-slate-400 mb-2"></i>
+                        <p class="text-sm font-bold text-slate-700">Program kelas tidak ditemukan</p>
+                        <p class="text-xs text-slate-500 mt-1">Coba kata kunci pencarian lain atau pilih kategori "Semua".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(prog => {
+                const hasPromo = prog.promoPrice && Number(prog.promoPrice) > 0 && Number(prog.promoPrice) < Number(prog.price);
+                const finalPrice = hasPromo ? Number(prog.promoPrice) : Number(prog.price);
+                const inCart = cart.find(item => item.id === prog.id);
+
+                return `
+                    <div class="bg-white rounded-3xl border ${prog.badge ? 'border-blue-600/40 ring-1 ring-blue-600/10' : 'border-slate-200'} p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all relative">
+                        ${prog.badge ? `
+                            <div class="absolute -top-3 right-6 bg-[#F59E0B] text-slate-950 text-[11px] font-extrabold px-3.5 py-1 rounded-full shadow-sm uppercase tracking-wider">
+                                <i class="fa-solid fa-star mr-1"></i> ${prog.badge}
+                            </div>
+                        ` : ''}
+
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-[#EFF6FF] text-[#1E3A8A] text-xs font-extrabold">${prog.level}</span>
+                                ${hasPromo ? `<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[11px] font-bold">Hemat ${formatRupiah(prog.price - prog.promoPrice)}</span>` : ''}
+                            </div>
+
+                            <h3 class="font-heading font-extrabold text-lg sm:text-xl text-[#0F172A] mb-2 leading-snug">${prog.name}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">${prog.desc}</p>
+
+                            <!-- Pricing -->
+                            <div class="bg-slate-50 rounded-2xl p-4 mb-5 border border-slate-100">
+                                ${hasPromo ? `<div class="text-xs text-slate-400 line-through font-medium">${formatRupiah(prog.price)}</div>` : ''}
+                                <div class="flex items-baseline flex-wrap gap-1.5">
+                                    <span class="font-heading font-extrabold text-2xl text-[#2563EB]">${formatRupiah(finalPrice)}</span>
+                                    <span class="text-xs text-slate-500 font-medium">${prog.unit}</span>
+                                </div>
+                            </div>
+
+                            <!-- Facilities -->
+                            <ul class="space-y-2.5 mb-6">
+                                ${prog.features.map(feat => `
+                                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                                        <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
+                                        <span>${feat}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="pt-4 border-t border-slate-100 flex gap-2.5">
+                            <button onclick="addToCart('${prog.id}')" class="flex-1 py-3 px-3.5 rounded-xl ${inCart ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-[#EFF6FF] hover:bg-blue-100 text-[#1E3A8A]'} font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-solid ${inCart ? 'fa-check' : 'fa-cart-plus'}"></i>
+                                <span>${inCart ? `Keranjang (${inCart.qty})` : '+ Keranjang'}</span>
+                            </button>
+                            <button onclick="quickRegister('${prog.id}')" class="py-3 px-4 rounded-xl bg-[#0F172A] hover:bg-[#2563EB] text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shrink-0">
+                                <span>Daftar Cepat</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSchedulesSection() {
+            const filterDay = document.getElementById('schedule-filter-day').value;
+            const filterLevel = document.getElementById('schedule-filter-level').value;
+
+            const filtered = cmsData.schedules.filter(s => {
+                const matchDay = filterDay === 'Semua' || s.days.toLowerCase().includes(filterDay.toLowerCase());
+                const matchLevel = filterLevel === 'Semua' || s.level === filterLevel;
+                return matchDay && matchLevel;
+            });
+
+            const tbody = document.getElementById('schedule-table-body');
+            const mobileCards = document.getElementById('schedule-mobile-cards');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-500 text-sm">Tidak ada jadwal belajar untuk filter yang dipilih.</td></tr>`;
+                mobileCards.innerHTML = `<div class="p-6 text-center bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-500">Tidak ada jadwal belajar untuk filter yang dipilih.</div>`;
+                return;
+            }
+
+            // Desktop Table Rows
+            tbody.innerHTML = filtered.map(sch => {
+                const isFull = sch.quota.toLowerCase().includes('penuh');
+                return `
+                    <tr class="hover:bg-blue-50/40 transition-colors">
+                        <td class="py-4 px-6 font-bold text-[#0F172A] whitespace-nowrap">${sch.days}</td>
+                        <td class="py-4 px-6 whitespace-nowrap">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200/70">${sch.time}</span>
+                        </td>
+                        <td class="py-4 px-6 whitespace-nowrap">
+                            <span class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#1E3A8A] text-xs font-extrabold">${sch.level}</span>
+                        </td>
+                        <td class="py-4 px-6 font-semibold text-slate-800">${sch.subject}</td>
+                        <td class="py-4 px-6 text-xs text-slate-600">${sch.tutor}</td>
+                        <td class="py-4 px-6 whitespace-nowrap">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isFull ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">
+                                ${sch.quota}
+                            </span>
+                        </td>
+                        <td class="py-4 px-6 text-right whitespace-nowrap">
+                            <button onclick="selectScheduleForRegistration('${sch.days} (${sch.time}) - ${sch.level}: ${sch.subject}')" class="px-3.5 py-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1E3A8A] text-white font-bold text-xs transition-colors">
+                                Ambil Sesi
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Mobile Native Cards
+            mobileCards.innerHTML = filtered.map(sch => {
+                const isFull = sch.quota.toLowerCase().includes('penuh');
+                return `
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-[#EFF6FF] text-[#1E3A8A] text-[11px] font-extrabold">${sch.level}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isFull ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">${sch.quota}</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-[#0F172A]">${sch.subject}</h4>
+                            <p class="text-xs text-slate-600 mt-0.5"><i class="fa-regular fa-calendar text-[#2563EB] mr-1"></i> ${sch.days} &bull; <span class="font-semibold text-amber-800">${sch.time}</span></p>
+                            <p class="text-[11px] text-slate-500 mt-1"><i class="fa-solid fa-chalkboard-user mr-1"></i> ${sch.tutor}</p>
+                        </div>
+                        <button onclick="selectScheduleForRegistration('${sch.days} (${sch.time}) - ${sch.level}: ${sch.subject}')" class="w-full py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#2563EB] text-white font-bold text-xs transition-colors">
+                            Pilih Jadwal Ini
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPromosGrid() {
+            const grid = document.getElementById('promos-grid');
+            const activePromos = cmsData.promos.filter(p => p.active);
+
+            if (activePromos.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-3xl border border-slate-200 text-slate-500 text-sm">Belum ada promo aktif saat ini.</div>`;
+                return;
+            }
+
+            grid.innerHTML = activePromos.map(prm => {
+                const discountBadge = prm.type === 'percent' ? `Diskon ${prm.value}%` : `Hemat ${formatRupiah(prm.value)}`;
+                return `
+                    <div class="bg-white rounded-3xl border border-amber-200/90 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-[#F59E0B] text-slate-950 text-[11px] font-extrabold px-3.5 py-1 rounded-bl-2xl">
+                            ${discountBadge}
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold text-amber-700 uppercase tracking-wider">${prm.validUntil}</span>
+                            <h3 class="font-heading font-extrabold text-lg text-[#0F172A] mt-1 mb-2">${prm.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">${prm.desc}</p>
+                        </div>
+                        <div class="pt-4 border-t border-dashed border-slate-200 flex items-center justify-between gap-3">
+                            <div class="bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                                <span class="text-[10px] text-slate-500 block leading-none">VOUCHER</span>
+                                <span class="font-mono font-extrabold text-sm text-[#0F172A]">${prm.code}</span>
+                            </div>
+                            <button onclick="claimAndApplyPromo('${prm.code}')" class="px-3.5 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-slate-950 font-extrabold text-xs transition-colors">
+                                Salin & Pakai di Keranjang
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- 5. CART, VOUCHER CALCULATION & WHATSAPP + DATABASE REGISTRATION ---
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                drawer.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                drawer.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function addToCart(programId) {
+            const prog = cmsData.programs.find(p => p.id === programId);
+            if (!prog) return;
+
+            const existing = cart.find(item => item.id === programId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: programId, qty: 1 });
+            }
+
+            saveCartData();
+            renderProgramsGrid();
+            showToast(`"${prog.name}" ditambahkan ke keranjang!`, 'success');
+        }
+
+        function quickRegister(programId) {
+            const existing = cart.find(item => item.id === programId);
+            if (!existing) {
+                cart.push({ id: programId, qty: 1 });
+                saveCartData();
+                renderProgramsGrid();
+            }
+            toggleCartDrawer(true);
+        }
+
+        function selectScheduleForRegistration(scheduleText) {
+            document.getElementById('reg-schedule').value = scheduleText;
+            toggleCartDrawer(true);
+            showToast('Jadwal berhasil diisikan ke formulir pendaftaran!', 'info');
+        }
+
+        function updateCartQty(programId, delta) {
+            const idx = cart.findIndex(item => item.id === programId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            saveCartData();
+            renderProgramsGrid();
+        }
+
+        function clearCart() {
+            cart = [];
+            appliedPromo = null;
+            document.getElementById('cart-promo-input').value = '';
+            document.getElementById('promo-feedback').classList.add('hidden');
+            saveCartData();
+            renderProgramsGrid();
+        }
+
+        function calculateDiscountAmount(promo, subtotal) {
+            if (!promo || subtotal <= 0) return 0;
+            if (promo.type === 'percent') {
+                return Math.round((Number(promo.value) / 100) * subtotal);
+            }
+            return Math.min(Number(promo.value), subtotal);
+        }
+
+        function applyPromoCode() {
+            const inputCode = document.getElementById('cart-promo-input').value.trim().toUpperCase();
+            const feedback = document.getElementById('promo-feedback');
+
+            if (!inputCode) {
+                feedback.textContent = 'Masukkan kode voucher terlebih dahulu.';
+                feedback.className = 'text-xs mt-1.5 text-red-600 font-semibold';
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            const found = cmsData.promos.find(p => p.active && p.code.toUpperCase() === inputCode);
+            if (found) {
+                appliedPromo = found;
+                const labelVal = found.type === 'percent' ? `${found.value}%` : formatRupiah(found.value);
+                feedback.textContent = `Voucher ${found.code} aktif! Potongan sebesar ${labelVal}.`;
+                feedback.className = 'text-xs mt-1.5 text-emerald-700 font-bold';
+                feedback.classList.remove('hidden');
+                renderCart();
+                showToast(`Kode voucher ${found.code} diterapkan!`, 'success');
+            } else {
+                appliedPromo = null;
+                feedback.textContent = 'Kode voucher tidak ditemukan atau sudah berakhir.';
+                feedback.className = 'text-xs mt-1.5 text-red-600 font-semibold';
+                feedback.classList.remove('hidden');
+                renderCart();
+            }
+        }
+
+        function claimAndApplyPromo(code) {
+            // Copy code silently
+            const temp = document.createElement('textarea');
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            document.getElementById('cart-promo-input').value = code;
+            applyPromoCode();
+            toggleCartDrawer(true);
+        }
+
+        function renderCart() {
+            cart = cart.filter(item => cmsData.programs.some(p => p.id === item.id));
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+
+            document.getElementById('header-cart-badge').textContent = totalQty;
+            document.getElementById('mobile-cart-badge').textContent = totalQty;
+            document.getElementById('cart-count-title').textContent = totalQty;
+
+            const container = document.getElementById('cart-items-container');
+            const clearBtn = document.getElementById('btn-clear-cart');
+
+            if (cart.length === 0) {
+                clearBtn.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-7 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <i class="fa-solid fa-bag-shopping text-2xl text-slate-400 mb-2"></i>
+                        <p class="text-xs font-bold text-slate-600">Keranjang paket les masih kosong</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Pilih paket kelas di halaman utama atau isi formulir di bawah untuk konsultasi pendaftaran.</p>
+                    </div>
+                `;
+                document.getElementById('cart-subtotal').textContent = 'Rp 0';
+                document.getElementById('cart-discount-row').classList.add('hidden');
+                document.getElementById('cart-total').textContent = 'Rp 0';
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            let subtotal = 0;
+
+            container.innerHTML = cart.map(item => {
+                const prog = cmsData.programs.find(p => p.id === item.id);
+                const hasPromo = prog.promoPrice && Number(prog.promoPrice) > 0 && Number(prog.promoPrice) < Number(prog.price);
+                const unitPrice = hasPromo ? Number(prog.promoPrice) : Number(prog.price);
+                subtotal += unitPrice * item.qty;
+
+                return `
+                    <div class="flex items-center justify-between gap-3 p-3.5 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1E3A8A]">${prog.level}</span>
+                            <h5 class="font-bold text-xs sm:text-sm text-[#0F172A] truncate mt-1">${prog.name}</h5>
+                            <p class="text-xs text-slate-500">${formatRupiah(unitPrice)} ${prog.unit}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="updateCartQty('${prog.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">-</button>
+                            <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+                            <button type="button" onclick="updateCartQty('${prog.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const discount = calculateDiscountAmount(appliedPromo, subtotal);
+            const discountRow = document.getElementById('cart-discount-row');
+            if (discount > 0 && appliedPromo) {
+                document.getElementById('applied-promo-label').textContent = appliedPromo.code;
+                document.getElementById('cart-discount-amount').textContent = `- ${formatRupiah(discount)}`;
+                discountRow.classList.remove('hidden');
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            const grandTotal = Math.max(0, subtotal - discount);
+            document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('cart-total').textContent = formatRupiah(grandTotal);
+        }
+
+        function submitRegistrationToWhatsApp(event) {
+            event.preventDefault();
+
+            const studentName = document.getElementById('reg-name').value.trim();
+            const grade = document.getElementById('reg-grade').value;
+            const phone = document.getElementById('reg-phone').value.trim();
+            const school = document.getElementById('reg-school').value.trim();
+            const schedulePref = document.getElementById('reg-schedule').value.trim() || 'Menyesuaikan jadwal tersedia';
+            const notes = document.getElementById('reg-notes').value.trim() || '-';
+
+            let subtotal = 0;
+            const selectedPackages = [];
+            let packageTextLines = '';
+
+            if (cart.length > 0) {
+                cart.forEach((item, idx) => {
+                    const prog = cmsData.programs.find(p => p.id === item.id);
+                    if (prog) {
+                        const hasPromo = prog.promoPrice && Number(prog.promoPrice) > 0 && Number(prog.promoPrice) < Number(prog.price);
+                        const unitPrice = hasPromo ? Number(prog.promoPrice) : Number(prog.price);
+                        const lineTotal = unitPrice * item.qty;
+                        subtotal += lineTotal;
+                        selectedPackages.push({
+                            id: prog.id,
+                            name: prog.name,
+                            level: prog.level,
+                            qty: item.qty,
+                            unitPrice: unitPrice,
+                            lineTotal: lineTotal
+                        });
+                        packageTextLines += `${idx + 1}. *${prog.name}* (${prog.level}) - ${item.qty}x @ ${formatRupiah(unitPrice)} = ${formatRupiah(lineTotal)}\n`;
+                    }
+                });
+            } else {
+                packageTextLines = '- Konsultasi Pemilihan Paket Belajar\n';
+            }
+
+            const discount = calculateDiscountAmount(appliedPromo, subtotal);
+            const grandTotal = Math.max(0, subtotal - discount);
+            const regId = 'REG-' + Date.now().toString().slice(-6);
+            const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+
+            // 1. Save Registration Lead to LocalStorage Database (mitra_edu_registrations)
+            const newLead = {
+                id: regId,
+                createdAt: nowStr,
+                studentName,
+                grade,
+                phone,
+                school,
+                schedulePref,
+                notes,
+                packages: selectedPackages,
+                promoCode: appliedPromo ? appliedPromo.code : null,
+                subtotal,
+                discount,
+                totalAmount: grandTotal,
+                status: 'Menunggu Konfirmasi'
+            };
+            registrations.unshift(newLead);
+            saveRegistrationsData();
+
+            // 2. Build Formatted WhatsApp Message
+            const promoLine = discount > 0 && appliedPromo ? `🎟️ *Voucher (${appliedPromo.code}):* -${formatRupiah(discount)}\n` : '';
+            const message = 
+`Halo Admin *${cmsData.settings.brandName}* 👋
+Saya ingin mendaftarkan siswa baru dengan ID Pendaftaran *${regId}*:
+
+*DATA CALON SISWA*
+• Nama Lengkap: ${studentName}
+• Jenjang / Kelas: ${grade}
+• Asal Sekolah: ${school}
+• No. WhatsApp: ${phone}
+• Pilihan Hari/Sesi: ${schedulePref}
+• Catatan: ${notes}
+
+*PAKET BIMBEL YANG DIPILIH*
+${packageTextLines}${subtotal > 0 ? `\nSubtotal: ${formatRupiah(subtotal)}\n${promoLine}💰 *Estimasi Total Biaya: ${formatRupiah(grandTotal)}*` : ''}
+
+Mohon konfirmasi jadwal dan langkah pendaftaran selanjutnya. Terima kasih! 🙏`;
+
+            const cleanAdminWa = String(cmsData.settings.waNumber).replace(/\D/g, '');
+            const waUrl = `https://wa.me/${cleanAdminWa}?text=${encodeURIComponent(message)}`;
+            lastGeneratedWaMessage = message;
+
+            // Show Confirmation & WA Preview Modal
+            document.getElementById('wa-preview-text').textContent = message;
+            document.getElementById('wa-direct-anchor').href = waUrl;
+            toggleCartDrawer(false);
+
+            const modal = document.getElementById('wa-preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function closeWaPreviewModal() {
+            const modal = document.getElementById('wa-preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyWaMessage() {
+            const textarea = document.createElement('textarea');
+            textarea.value = lastGeneratedWaMessage;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Format pesan pendaftaran berhasil disalin!', 'success');
+        }
+
+        function openDirectWhatsApp() {
+            const cleanAdminWa = String(cmsData.settings.waNumber).replace(/\D/g, '');
+            const text = `Halo Admin ${cmsData.settings.brandName}, saya ingin berkonsultasi mengenai program bimbingan belajar.`;
+            window.open(`https://wa.me/${cleanAdminWa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // --- 6. ADMIN AUTHENTICATION & 5-TAB CMS DASHBOARD ---
+        function handleAdminAccess() {
+            if (isAdminLoggedIn) {
+                switchToAdminView();
+            } else {
+                const modal = document.getElementById('admin-login-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => document.getElementById('admin-username-input').focus(), 100);
+            }
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('admin-username-input').value = '';
+            document.getElementById('admin-password-input').value = '';
+        }
+
+        function submitAdminLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById('admin-username-input').value.trim();
+            const pass = document.getElementById('admin-password-input').value;
+
+            if (user === cmsData.auth.username && pass === cmsData.auth.password) {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+                closeAdminLoginModal();
+                switchToAdminView();
+                showToast('Login berhasil! Selamat datang di Dashboard Admin.', 'success');
+            } else {
+                showToast('Username atau Password salah!', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem(AUTH_SESSION_KEY);
+            switchToPublicView();
+            showToast('Anda telah keluar dari Dashboard Admin.', 'info');
+        }
+
+        function switchToAdminView() {
+            document.getElementById('public-view').classList.add('hidden');
+            const adminView = document.getElementById('admin-view');
+            adminView.classList.remove('hidden');
+            adminView.classList.add('flex');
+            window.scrollTo(0, 0);
+            refreshAllAdminViews();
+        }
+
+        function switchToPublicView() {
+            const adminView = document.getElementById('admin-view');
+            adminView.classList.add('hidden');
+            adminView.classList.remove('flex');
+            document.getElementById('public-view').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            renderPublicView();
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-50 border border-slate-200';
+            });
+            document.getElementById(`tab-btn-${tabName}`).className = 'admin-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 bg-[#0F172A] text-white shadow-sm';
+        }
+
+        function refreshAllAdminViews() {
+            renderAdminOverview();
+            renderAdminLeads();
+            renderAdminProgramsList();
+            renderAdminSchedulesList();
+            renderAdminPromosList();
+            populateSettingsForm();
+        }
+
+        // --- TAB 1: OVERVIEW & LEADS MANAGEMENT ---
+        function renderAdminOverview() {
+            const pendingCount = registrations.filter(r => r.status === 'Menunggu Konfirmasi').length;
+            const activePromosCount = cmsData.promos.filter(p => p.active).length;
+
+            document.getElementById('admin-leads-badge').textContent = pendingCount;
+            document.getElementById('dash-stat-leads').textContent = registrations.length;
+            document.getElementById('dash-stat-pending').textContent = pendingCount;
+            document.getElementById('dash-stat-programs').textContent = cmsData.programs.length;
+            document.getElementById('dash-stat-promos').textContent = activePromosCount;
+        }
+
+        function renderAdminLeads() {
+            const filterStatus = document.getElementById('leads-filter-status').value;
+            const container = document.getElementById('admin-leads-container');
+
+            const filtered = filterStatus === 'Semua' 
+                ? registrations 
+                : registrations.filter(r => r.status === filterStatus);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <i class="fa-solid fa-inbox text-2xl text-slate-400 mb-2"></i>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600">Belum ada data pendaftar pada kategori ini.</p>
+                        <p class="text-xs text-slate-500 mt-1">Setiap calon siswa yang mengisi formulir keranjang di website akan otomatis tercatat di sini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(lead => {
+                const statusColors = {
+                    'Menunggu Konfirmasi': 'bg-amber-100 text-amber-800 border-amber-200',
+                    'Dihubungi': 'bg-blue-100 text-blue-800 border-blue-200',
+                    'Aktif Belajar': 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                };
+                const pkgSummary = lead.packages && lead.packages.length > 0
+                    ? lead.packages.map(p => `${p.name} (${p.qty}x)`).join(', ')
+                    : 'Konsultasi Paket Belajar';
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded bg-[#0F172A] text-white">${lead.id}</span>
+                                <span class="text-xs text-slate-500"><i class="fa-regular fa-clock mr-1"></i>${lead.createdAt}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${statusColors[lead.status] || statusColors['Menunggu Konfirmasi']}">${lead.status}</span>
+                            </div>
+                            <h4 class="font-heading font-extrabold text-base text-[#0F172A]">${lead.studentName} <span class="text-xs font-semibold text-slate-500">(${lead.grade} - ${lead.school})</span></h4>
+                            <p class="text-xs text-slate-700"><strong>Paket:</strong> ${pkgSummary}</p>
+                            <p class="text-xs text-slate-600"><strong>Jadwal:</strong> ${lead.schedulePref} &bull; <strong>Total:</strong> <span class="font-bold text-[#2563EB]">${formatRupiah(lead.totalAmount)}</span> ${lead.promoCode ? `(Voucher: ${lead.promoCode})` : ''}</p>
+                            ${lead.notes && lead.notes !== '-' ? `<p class="text-xs text-slate-500 italic">"Catatan: ${lead.notes}"</p>` : ''}
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-200">
+                            <select onchange="updateLeadStatus('${lead.id}', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700">
+                                <option value="Menunggu Konfirmasi" ${lead.status === 'Menunggu Konfirmasi' ? 'selected' : ''}>Menunggu Konfirmasi</option>
+                                <option value="Dihubungi" ${lead.status === 'Dihubungi' ? 'selected' : ''}>Dihubungi</option>
+                                <option value="Aktif Belajar" ${lead.status === 'Aktif Belajar' ? 'selected' : ''}>Aktif Belajar</option>
+                            </select>
+
+                            <button onclick="followUpLeadWhatsApp('${lead.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp"></i> Follow Up WA
+                            </button>
+
+                            <button onclick="deleteLeadItem('${lead.id}')" class="p-2 rounded-xl bg-white hover:bg-red-50 text-red-600 border border-slate-200 text-xs" title="Hapus Data Pendaftar">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateLeadStatus(leadId, newStatus) {
+            const lead = registrations.find(r => r.id === leadId);
+            if (!lead) return;
+            lead.status = newStatus;
+            saveRegistrationsData();
+            renderAdminLeads();
+            showToast(`Status pendaftaran ${lead.studentName} diubah menjadi "${newStatus}".`, 'success');
+        }
+
+        function followUpLeadWhatsApp(leadId) {
+            const lead = registrations.find(r => r.id === leadId);
+            if (!lead) return;
+            let cleanPhone = String(lead.phone).replace(/\D/g, '');
+            if (cleanPhone.startsWith('0')) {
+                cleanPhone = '62' + cleanPhone.slice(1);
+            }
+            const msg = `Halo Kak *${lead.studentName}* / Orang Tua Siswa 👋\nKami dari Admin *${cmsData.settings.brandName}* menindaklanjuti pendaftaran dengan ID *${lead.id}* untuk jenjang *${lead.grade}*.\nApakah ada waktu untuk konfirmasi jadwal mulai belajar? Terima kasih 🙏`;
+            window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function deleteLeadItem(leadId) {
+            openConfirmModal('Hapus Data Pendaftar?', 'Riwayat pendaftaran siswa ini akan dihapus dari daftar.', () => {
+                registrations = registrations.filter(r => r.id !== leadId);
+                saveRegistrationsData();
+                renderAdminLeads();
+                showToast('Data pendaftar dihapus.', 'info');
+            });
+        }
+
+        // --- TAB 2: CRUD PROGRAMS ---
+        function renderAdminProgramsList() {
+            const container = document.getElementById('admin-programs-list');
+            container.innerHTML = cmsData.programs.map(p => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded bg-blue-100 text-blue-800">${p.level}</span>
+                            ${p.badge ? `<span class="text-[10px] font-bold bg-[#F59E0B] text-slate-950 px-2.5 py-0.5 rounded-full">${p.badge}</span>` : ''}
+                        </div>
+                        <h4 class="font-bold text-sm text-[#0F172A] mt-1.5">${p.name}</h4>
+                        <p class="text-xs text-[#2563EB] font-bold mt-1">
+                            ${p.promoPrice > 0 ? `<span class="line-through text-slate-400 font-normal mr-1">${formatRupiah(p.price)}</span> ${formatRupiah(p.promoPrice)}` : formatRupiah(p.price)} ${p.unit}
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2 border-t border-slate-200">
+                        <button onclick="editProgramItem('${p.id}')" class="flex-1 py-1.5 px-3 rounded-lg bg-white hover:bg-blue-50 text-[#2563EB] border border-slate-200 text-xs font-bold">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
+                        </button>
+                        <button onclick="deleteProgramItem('${p.id}')" class="py-1.5 px-3 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-slate-200 text-xs font-bold">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveProgramItem(event) {
+            event.preventDefault();
+            const id = document.getElementById('prog-id').value;
+            const featuresArr = document.getElementById('prog-features').value.split(',').map(f => f.trim()).filter(Boolean);
+
+            const itemData = {
+                id: id || 'prog-' + Date.now(),
+                name: document.getElementById('prog-name').value.trim(),
+                level: document.getElementById('prog-level').value,
+                price: Number(document.getElementById('prog-price').value) || 0,
+                promoPrice: Number(document.getElementById('prog-promo-price').value) || 0,
+                unit: document.getElementById('prog-unit').value.trim() || '/ bulan',
+                badge: document.getElementById('prog-badge').value.trim(),
+                desc: document.getElementById('prog-desc').value.trim(),
+                features: featuresArr.length ? featuresArr : ['Bimbingan Intensif']
+            };
+
+            if (id) {
+                const idx = cmsData.programs.findIndex(p => p.id === id);
+                if (idx !== -1) cmsData.programs[idx] = itemData;
+                showToast('Program les berhasil diperbarui!', 'success');
+            } else {
+                cmsData.programs.push(itemData);
+                showToast('Program les baru berhasil ditambahkan!', 'success');
+            }
+
+            saveCmsData();
+            resetProgramForm();
+            renderAdminProgramsList();
+            renderAdminOverview();
+        }
+
+        function editProgramItem(id) {
+            const p = cmsData.programs.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('prog-id').value = p.id;
+            document.getElementById('prog-name').value = p.name;
+            document.getElementById('prog-level').value = p.level;
+            document.getElementById('prog-price').value = p.price;
+            document.getElementById('prog-promo-price').value = p.promoPrice || '';
+            document.getElementById('prog-unit').value = p.unit;
+            document.getElementById('prog-badge').value = p.badge || '';
+            document.getElementById('prog-desc').value = p.desc;
+            document.getElementById('prog-features').value = p.features.join(', ');
+
+            document.getElementById('program-form-title').textContent = 'Edit Program / Paket Les';
+            document.getElementById('program-submit-label').textContent = 'Simpan Perubahan';
+            document.getElementById('btn-cancel-edit-program').classList.remove('hidden');
+            document.getElementById('admin-tab-programs').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetProgramForm() {
+            document.getElementById('prog-id').value = '';
+            document.getElementById('prog-name').value = '';
+            document.getElementById('prog-price').value = '';
+            document.getElementById('prog-promo-price').value = '';
+            document.getElementById('prog-unit').value = '/ bulan (12x pertemuan)';
+            document.getElementById('prog-badge').value = '';
+            document.getElementById('prog-desc').value = '';
+            document.getElementById('prog-features').value = '';
+
+            document.getElementById('program-form-title').textContent = 'Tambah Program / Paket Les Baru';
+            document.getElementById('program-submit-label').textContent = 'Simpan Program Kelas';
+            document.getElementById('btn-cancel-edit-program').classList.add('hidden');
+        }
+
+        function deleteProgramItem(id) {
+            openConfirmModal('Hapus Program Les?', 'Paket kelas ini akan dihapus dari katalog website.', () => {
+                cmsData.programs = cmsData.programs.filter(p => p.id !== id);
+                saveCmsData();
+                renderAdminProgramsList();
+                renderAdminOverview();
+                showToast('Program les dihapus.', 'info');
+            });
+        }
+
+        // --- TAB 3: CRUD SCHEDULES ---
+        function renderAdminSchedulesList() {
+            const container = document.getElementById('admin-schedules-list');
+            container.innerHTML = cmsData.schedules.map(s => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-sm text-[#0F172A]">${s.days}</span>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800">${s.time}</span>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-blue-800">${s.level}</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">${s.quota}</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-semibold mt-1">${s.subject} <span class="text-slate-500 font-normal">&bull; ${s.tutor}</span></p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="editScheduleItem('${s.id}')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-blue-50 text-[#2563EB] border border-slate-200 text-xs font-bold">Edit</button>
+                        <button onclick="deleteScheduleItem('${s.id}')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-slate-200 text-xs font-bold">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveScheduleItem(event) {
+            event.preventDefault();
+            const id = document.getElementById('sched-id').value;
+            const itemData = {
+                id: id || 'sch-' + Date.now(),
+                days: document.getElementById('sched-days').value.trim(),
+                time: document.getElementById('sched-time').value.trim(),
+                level: document.getElementById('sched-level').value,
+                subject: document.getElementById('sched-subject').value.trim(),
+                tutor: document.getElementById('sched-tutor').value.trim(),
+                quota: document.getElementById('sched-quota').value.trim()
+            };
+
+            if (id) {
+                const idx = cmsData.schedules.findIndex(s => s.id === id);
+                if (idx !== -1) cmsData.schedules[idx] = itemData;
+                showToast('Jadwal belajar diperbarui!', 'success');
+            } else {
+                cmsData.schedules.push(itemData);
+                showToast('Jadwal belajar baru ditambahkan!', 'success');
+            }
+
+            saveCmsData();
+            resetScheduleForm();
+            renderAdminSchedulesList();
+        }
+
+        function editScheduleItem(id) {
+            const s = cmsData.schedules.find(item => item.id === id);
+            if (!s) return;
+            document.getElementById('sched-id').value = s.id;
+            document.getElementById('sched-days').value = s.days;
+            document.getElementById('sched-time').value = s.time;
+            document.getElementById('sched-level').value = s.level;
+            document.getElementById('sched-subject').value = s.subject;
+            document.getElementById('sched-tutor').value = s.tutor;
+            document.getElementById('sched-quota').value = s.quota;
+
+            document.getElementById('schedule-form-title').textContent = 'Edit Jadwal Belajar';
+            document.getElementById('schedule-submit-label').textContent = 'Simpan Perubahan';
+            document.getElementById('btn-cancel-edit-schedule').classList.remove('hidden');
+        }
+
+        function resetScheduleForm() {
+            document.getElementById('sched-id').value = '';
+            document.getElementById('sched-days').value = '';
+            document.getElementById('sched-time').value = '';
+            document.getElementById('sched-subject').value = '';
+            document.getElementById('sched-tutor').value = '';
+            document.getElementById('sched-quota').value = '';
+            document.getElementById('schedule-form-title').textContent = 'Tambah Jadwal Belajar';
+            document.getElementById('schedule-submit-label').textContent = 'Simpan Jadwal';
+            document.getElementById('btn-cancel-edit-schedule').classList.add('hidden');
+        }
+
+        function deleteScheduleItem(id) {
+            openConfirmModal('Hapus Jadwal Belajar?', 'Jadwal ini akan dihapus dari halaman website.', () => {
+                cmsData.schedules = cmsData.schedules.filter(s => s.id !== id);
+                saveCmsData();
+                renderAdminSchedulesList();
+                showToast('Jadwal belajar dihapus.', 'info');
+            });
+        }
+
+        // --- TAB 4: CRUD PROMOS ---
+        function renderAdminPromosList() {
+            const container = document.getElementById('admin-promos-list');
+            container.innerHTML = cmsData.promos.map(p => {
+                const valLabel = p.type === 'percent' ? `${p.value}%` : formatRupiah(p.value);
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono font-extrabold text-xs px-2.5 py-0.5 rounded bg-amber-100 text-amber-900">${p.code}</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${p.active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">
+                                    ${p.active ? 'Aktif' : 'Nonaktif'}
+                                </span>
+                            </div>
+                            <h4 class="font-bold text-sm text-[#0F172A] mt-2">${p.title} (Diskon ${valLabel})</h4>
+                            <p class="text-xs text-slate-600 mt-1">${p.desc}</p>
+                        </div>
+                        <div class="flex items-center gap-2 pt-2 border-t border-slate-200">
+                            <button onclick="editPromoItem('${p.id}')" class="flex-1 py-1.5 px-3 rounded-lg bg-white hover:bg-blue-50 text-[#2563EB] border border-slate-200 text-xs font-bold">Edit</button>
+                            <button onclick="deletePromoItem('${p.id}')" class="py-1.5 px-3 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-slate-200 text-xs font-bold">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function savePromoItem(event) {
+            event.preventDefault();
+            const id = document.getElementById('promo-id').value;
+            const itemData = {
+                id: id || 'prm-' + Date.now(),
+                title: document.getElementById('promo-title').value.trim(),
+                code: document.getElementById('promo-code').value.trim().toUpperCase(),
+                type: document.getElementById('promo-type').value,
+                value: Number(document.getElementById('promo-value').value) || 0,
+                desc: document.getElementById('promo-desc').value.trim(),
+                validUntil: document.getElementById('promo-valid').value.trim(),
+                active: document.getElementById('promo-active').checked
+            };
+
+            if (id) {
+                const idx = cmsData.promos.findIndex(p => p.id === id);
+                if (idx !== -1) cmsData.promos[idx] = itemData;
+                showToast('Promo & voucher diperbarui!', 'success');
+            } else {
+                cmsData.promos.push(itemData);
+                showToast('Promo & voucher baru ditambahkan!', 'success');
+            }
+
+            saveCmsData();
+            resetPromoForm();
+            renderAdminPromosList();
+            renderAdminOverview();
+        }
+
+        function editPromoItem(id) {
+            const p = cmsData.promos.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('promo-id').value = p.id;
+            document.getElementById('promo-title').value = p.title;
+            document.getElementById('promo-code').value = p.code;
+            document.getElementById('promo-type').value = p.type;
+            document.getElementById('promo-value').value = p.value;
+            document.getElementById('promo-desc').value = p.desc;
+            document.getElementById('promo-valid').value = p.validUntil;
+            document.getElementById('promo-active').checked = !!p.active;
+
+            document.getElementById('promo-form-title').textContent = 'Edit Promo & Voucher';
+            document.getElementById('promo-submit-label').textContent = 'Simpan Perubahan';
+            document.getElementById('btn-cancel-edit-promo').classList.remove('hidden');
+        }
+
+        function resetPromoForm() {
+            document.getElementById('promo-id').value = '';
+            document.getElementById('promo-title').value = '';
+            document.getElementById('promo-code').value = '';
+            document.getElementById('promo-type').value = 'nominal';
+            document.getElementById('promo-value').value = '';
+            document.getElementById('promo-desc').value = '';
+            document.getElementById('promo-valid').value = '';
+            document.getElementById('promo-active').checked = true;
+            document.getElementById('promo-form-title').textContent = 'Tambah Promo & Voucher Baru';
+            document.getElementById('promo-submit-label').textContent = 'Simpan Promo';
+            document.getElementById('btn-cancel-edit-promo').classList.add('hidden');
+        }
+
+        function deletePromoItem(id) {
+            openConfirmModal('Hapus Promo?', 'Voucher promo ini akan dihapus.', () => {
+                cmsData.promos = cmsData.promos.filter(p => p.id !== id);
+                saveCmsData();
+                renderAdminPromosList();
+                renderAdminOverview();
+                showToast('Promo telah dihapus.', 'info');
+            });
+        }
+
+        // --- TAB 5: SETTINGS & CREDENTIALS ---
+        function populateSettingsForm() {
+            const s = cmsData.settings;
+            document.getElementById('set-brand-name').value = s.brandName;
+            document.getElementById('set-tagline').value = s.tagline;
+            document.getElementById('set-top-bar').value = s.topBarText;
+            document.getElementById('set-hero-headline').value = s.heroHeadline;
+            document.getElementById('set-hero-subheadline').value = s.heroSubheadline;
+
+            document.getElementById('set-stat1-val').value = s.stat1Val;
+            document.getElementById('set-stat1-label').value = s.stat1Label;
+            document.getElementById('set-stat2-val').value = s.stat2Val;
+            document.getElementById('set-stat2-label').value = s.stat2Label;
+            document.getElementById('set-stat3-val').value = s.stat3Val;
+            document.getElementById('set-stat3-label').value = s.stat3Label;
+            document.getElementById('set-stat4-val').value = s.stat4Val;
+            document.getElementById('set-stat4-label').value = s.stat4Label;
+
+            document.getElementById('set-wa-number').value = s.waNumber;
+            document.getElementById('set-email').value = s.email;
+            document.getElementById('set-instagram').value = s.instagram;
+            document.getElementById('set-address').value = s.address;
+            document.getElementById('set-hours').value = s.hours;
+            document.getElementById('set-about').value = s.about;
+            document.getElementById('set-maps-url').value = s.mapsUrl;
+            document.getElementById('set-maps-embed').value = s.mapsEmbed;
+
+            document.getElementById('set-admin-user').value = cmsData.auth.username;
+            document.getElementById('set-admin-pass').value = cmsData.auth.password;
+        }
+
+        function saveGeneralSettings(event) {
+            event.preventDefault();
+            cmsData.settings = {
+                brandName: document.getElementById('set-brand-name').value.trim(),
+                tagline: document.getElementById('set-tagline').value.trim(),
+                topBarText: document.getElementById('set-top-bar').value.trim(),
+                heroHeadline: document.getElementById('set-hero-headline').value.trim(),
+                heroSubheadline: document.getElementById('set-hero-subheadline').value.trim(),
+                stat1Val: document.getElementById('set-stat1-val').value.trim(),
+                stat1Label: document.getElementById('set-stat1-label').value.trim(),
+                stat2Val: document.getElementById('set-stat2-val').value.trim(),
+                stat2Label: document.getElementById('set-stat2-label').value.trim(),
+                stat3Val: document.getElementById('set-stat3-val').value.trim(),
+                stat3Label: document.getElementById('set-stat3-label').value.trim(),
+                stat4Val: document.getElementById('set-stat4-val').value.trim(),
+                stat4Label: document.getElementById('set-stat4-label').value.trim(),
+                waNumber: document.getElementById('set-wa-number').value.replace(/\D/g, ''),
+                email: document.getElementById('set-email').value.trim(),
+                instagram: document.getElementById('set-instagram').value.trim(),
+                address: document.getElementById('set-address').value.trim(),
+                hours: document.getElementById('set-hours').value.trim(),
+                about: document.getElementById('set-about').value.trim(),
+                mapsUrl: document.getElementById('set-maps-url').value.trim(),
+                mapsEmbed: document.getElementById('set-maps-embed').value.trim()
+            };
+
+            cmsData.auth = {
+                username: document.getElementById('set-admin-user').value.trim() || 'admin',
+                password: document.getElementById('set-admin-pass').value.trim() || 'mitra2026'
+            };
+
+            saveCmsData();
+            showToast('Seluruh profil bimbel, kontak & akun admin berhasil disimpan!', 'success');
+        }
+
+        // --- BACKUP, RESTORE & RESET DEFAULT ---
+        function exportDataJSON() {
+            const fullBackup = {
+                exportedAt: new Date().toISOString(),
+                cmsData: cmsData,
+                registrations: registrations
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(fullBackup, null, 2));
+            const anchor = document.createElement('a');
+            anchor.setAttribute("href", dataStr);
+            anchor.setAttribute("download", `backup-mitra-education-${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(anchor);
+            anchor.click();
+            anchor.remove();
+            showToast('File backup database (.JSON) berhasil diunduh!', 'success');
+        }
+
+        function importDataJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.cmsData && parsed.cmsData.settings) {
+                        cmsData = parsed.cmsData;
+                        if (Array.isArray(parsed.registrations)) {
+                            registrations = parsed.registrations;
+                            saveRegistrationsData();
+                        }
+                        saveCmsData();
+                        refreshAllAdminViews();
+                        showToast('Database berhasil dipulihkan dari file backup JSON!', 'success');
+                    } else {
+                        showToast('Format file JSON tidak valid.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file JSON.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function confirmResetDefault() {
+            openConfirmModal(
+                'Reset ke Data Bawaan?',
+                'Seluruh pengaturan, kelas, jadwal, dan promo akan dikembalikan ke data awal MITRA EDUCATION.',
+                () => {
+                    cmsData = JSON.parse(JSON.stringify(DEFAULT_CMS_DATA));
+                    saveCmsData();
+                    refreshAllAdminViews();
+                    showToast('Data website dikembalikan ke pengaturan awal!', 'info');
+                }
+            );
+        }
+
+        // Custom Confirm Dialog
+        let pendingConfirmCallback = null;
+        function openConfirmModal(title, desc, onConfirm) {
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-desc').textContent = desc;
+            pendingConfirmCallback = onConfirm;
+            const modal = document.getElementById('custom-confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('custom-confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingConfirmCallback = null;
+        }
+
+        document.getElementById('confirm-modal-yes-btn').addEventListener('click', () => {
+            if (typeof pendingConfirmCallback === 'function') {
+                pendingConfirmCallback();
+            }
+            closeConfirmModal();
+        });
+
+        // --- 7. BOOTSTRAP APPLICATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            renderPublicView();
+        });
+    </script>
+</body>
+</html>
