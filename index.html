@@ -168,6 +168,35 @@
             </div>
         </section>
 
+        <!-- BANNER AJAKAN DAFTAR MEMBER (E-BOOK & MODUL GRATIS) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-900 to-emerald-800 p-6 sm:p-8 lg:p-10 shadow-xl border border-slate-700/50">
+                <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-10 -bottom-10 w-44 h-44 rounded-full bg-blue-400/15 blur-2xl pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 text-amber-300 flex items-center justify-center shrink-0 shadow-inner">
+                            <i class="fa-solid fa-book-open-reader text-2xl"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-[11px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-gift"></i> Bonus Eksklusif Member
+                            </span>
+                            <h3 class="font-heading text-lg sm:text-xl lg:text-2xl font-extrabold text-white leading-snug">
+                                Segera daftar jadi member untuk mendapatkan modul/e-book menarik!
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-200">
+                                Akses instan & gratis untuk jenjang Calistung, SD, dan SMP lengkap dengan ilustrasi dan kuis mini interaktif.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="openAuthModal('register')" class="shrink-0 w-full md:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-900/30 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> Daftar Member Gratis
+                    </button>
+                </div>
+            </div>
+        </section>
+
         <!-- PROGRAM & PAKET KELAS -->
         <section id="program" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -313,12 +342,28 @@
         </div>
         <div class="flex gap-2 overflow-x-auto pb-2 mb-6">
             <button onclick="switchMemberTab('orders')" data-mtab="orders" class="mtab-btn px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold whitespace-nowrap">Pesanan & Progres Les</button>
+            <button onclick="switchMemberTab('modules')" data-mtab="modules" class="mtab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Modul & Ebook Gratis</button>
             <button onclick="switchMemberTab('profile')" data-mtab="profile" class="mtab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Edit Akun</button>
         </div>
         <div id="mtab-orders" class="mtab-panel bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
             <h3 class="font-heading font-bold text-lg text-slate-900">Riwayat Pesanan & Progres Kehadiran</h3>
             <p class="text-xs text-slate-500">Progres kehadiran & catatan pertemuan akan muncul otomatis setelah pembayaran berstatus <strong>Lunas</strong>.</p>
             <div id="member-orders-list" class="space-y-4"></div>
+        </div>
+        <div id="mtab-modules" class="mtab-panel hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Ebook & Modul Pembelajaran Gratis</h3>
+                    <p class="text-xs text-slate-500">Keuntungan khusus Member Socia Academia — akses modul belajar gratis sesuai jenjang kelas.</p>
+                </div>
+                <select id="member-module-filter" onchange="renderMemberModules()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-800">
+                    <option value="Semua">Semua Jenjang</option>
+                    <option value="Calistung">Calistung</option>
+                    <option value="SD">SD</option>
+                    <option value="SMP">SMP</option>
+                </select>
+            </div>
+            <div id="member-modules-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
         <div id="mtab-profile" class="mtab-panel hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm max-w-xl">
             <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Edit Profil, Username & Password</h3>
@@ -416,6 +461,7 @@
             <button onclick="switchAdminTab('orders')" data-atab="orders" class="atab-btn px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold whitespace-nowrap">Pembayaran & Fee</button>
             <button onclick="switchAdminTab('tutors')" data-atab="tutors" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Kelola Tentor</button>
             <button onclick="switchAdminTab('members')" data-atab="members" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Member</button>
+            <button onclick="switchAdminTab('modules')" data-atab="modules" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Modul / Ebook</button>
             <button onclick="switchAdminTab('programs')" data-atab="programs" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Kelas</button>
             <button onclick="switchAdminTab('schedules')" data-atab="schedules" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Jadwal</button>
             <button onclick="switchAdminTab('promos')" data-atab="promos" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Promo</button>
@@ -468,19 +514,43 @@
 
         <!-- TAB: MEMBERS -->
         <div id="atab-members" class="atab-panel hidden bg-white p-5 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-            <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Daftar Member Terdaftar</h3>
+            <h3 class="font-heading font-bold text-lg text-slate-900 mb-1">Daftar Member Terdaftar (Riset Wilayah)</h3>
+            <p class="text-xs text-slate-500 mb-4">Member dari luar wilayah kerja tetap dapat mendaftar dan mengakses modul gratis, serta datanya tampil di sini untuk riset ekspansi area.</p>
             <table class="w-full text-left text-xs sm:text-sm min-w-[600px]">
                 <thead>
                     <tr class="border-b border-slate-200 text-slate-500">
                         <th class="py-2 pr-3">Nama & Telepon</th>
                         <th class="py-2 pr-3">Username</th>
-                        <th class="py-2 pr-3">Kecamatan</th>
+                        <th class="py-2 pr-3">Wilayah</th>
                         <th class="py-2 pr-3">Alamat Lengkap</th>
                         <th class="py-2 text-right">Hapus</th>
                     </tr>
                 </thead>
                 <tbody id="adm-members-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
+        </div>
+
+        <!-- TAB: MODUL / EBOOK CRUD -->
+        <div id="atab-modules" class="atab-panel hidden space-y-6">
+            <form onsubmit="saveAdminModule(event)" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 id="adm-mod-form-title" class="font-heading font-bold text-base text-slate-900">Tambah Modul / Ebook Gratis</h3>
+                    <button type="button" id="adm-mod-cancel-btn" onclick="resetModuleForm()" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800">Batal Edit</button>
+                </div>
+                <input type="hidden" id="mod-edit-id" value="">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <input id="mod-title" type="text" required placeholder="Judul Modul / Ebook" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <select id="mod-level" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="Calistung">Calistung</option>
+                        <option value="SD">SD</option>
+                        <option value="SMP">SMP</option>
+                    </select>
+                    <input id="mod-link" type="url" placeholder="Link Download / PDF (opsional)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <input id="mod-desc" type="text" required placeholder="Deskripsi singkat isi modul" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <button type="submit" id="adm-mod-submit-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Simpan Modul</button>
+            </form>
+            <div id="adm-modules-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
         <!-- TAB: PROGRAMS -->
@@ -668,6 +738,29 @@
     <!-- TOAST -->
     <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl"></div>
 
+    <!-- MODAL PEMBACA EBOOK / MODUL GRATIS -->
+    <div id="module-reader-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-slate-200 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-900 text-white shrink-0">
+                <div class="min-w-0 pr-3">
+                    <span id="reader-mod-level" class="inline-block px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 text-[10px] font-bold uppercase tracking-wider mb-1">SD</span>
+                    <h3 id="reader-mod-title" class="font-heading font-bold text-base sm:text-lg truncate">Judul Modul</h3>
+                </div>
+                <button onclick="closeModuleReader()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="reader-mod-content" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed flex-1"></div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <span class="text-[11px] font-semibold text-emerald-700"><i class="fa-solid fa-circle-check"></i> Akses Instan Member</span>
+                <div class="flex gap-2">
+                    <button onclick="closeModuleReader()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">Tutup</button>
+                    <button onclick="printModuleReader()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL KUITANSI ELEKTRONIK -->
     <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
@@ -728,6 +821,237 @@
             promos: [
                 { id: 'prm-1', code: 'SOCIAHEMAT', title: 'Potongan Member Baru', amount: 50000, desc: 'Berlaku untuk pendaftaran pertama semua jenjang.' }
             ],
+            modules: [
+                {
+                    id: 'mod-1',
+                    title: 'Modul Calistung Ceria: Huruf & Suku Kata',
+                    level: 'Calistung',
+                    desc: 'Latihan membaca suku kata dasar, menebalkan huruf, dan menulis rapi untuk anak usia dini.',
+                    link: '',
+                    content: `
+                        <div style="background:#fef3c7;border:1.5px solid #fcd34d;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:8px;">Ilustrasi Kartu Huruf Vokal</div>
+                            <svg viewBox="0 0 360 72" style="width:100%;max-width:340px;height:auto;">
+                                <rect x="6" y="8" width="60" height="56" rx="12" fill="#ef4444"/><text x="36" y="45" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Arial">A</text>
+                                <rect x="78" y="8" width="60" height="56" rx="12" fill="#f59e0b"/><text x="108" y="45" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Arial">I</text>
+                                <rect x="150" y="8" width="60" height="56" rx="12" fill="#10b981"/><text x="180" y="45" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Arial">U</text>
+                                <rect x="222" y="8" width="60" height="56" rx="12" fill="#3b82f6"/><text x="252" y="45" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Arial">E</text>
+                                <rect x="294" y="8" width="60" height="56" rx="12" fill="#8b5cf6"/><text x="324" y="45" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Arial">O</text>
+                            </svg>
+                        </div>
+                        <div style="background:#eff6ff;border-left:4px solid #2563eb;padding:12px 14px;border-radius:10px;margin-bottom:12px;">
+                            <h4 style="margin:0 0 6px;color:#1d4ed8;">1. Suku Kata Dasar</h4>
+                            <p style="margin:0;"><strong>ba - bi - bu - be - bo</strong><br><strong>ca - ci - cu - ce - co</strong><br><strong>da - di - du - de - do</strong><br><strong>ma - mi - mu - me - mo</strong></p>
+                        </div>
+                        <div style="background:#ecfdf5;border:1px solid #6ee7b7;padding:12px 14px;border-radius:10px;margin-bottom:12px;">
+                            <h4 style="margin:0 0 6px;color:#047857;">2. Latihan Membaca Kata Sederhana</h4>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+                                <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #d1fae5;">ba + ju = <strong>baju</strong></div>
+                                <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #d1fae5;">bu + ku = <strong>buku</strong></div>
+                                <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #d1fae5;">bo + la = <strong>bola</strong></div>
+                                <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #d1fae5;">ma + ma = <strong>mama</strong></div>
+                            </div>
+                        </div>
+                        <p style="font-size:13px;"><strong>3. Latihan Menulis:</strong> Minta ananda menuliskan 4 kata di atas dengan rapi di buku tulis garis besar sebanyak 2 kali.</p>`,
+                    quiz: {
+                        q: 'Gabungan suku kata "bu" + "ku" dibaca menjadi...',
+                        options: ['baju', 'buku', 'bola'],
+                        answer: 1
+                    }
+                },
+                {
+                    id: 'mod-2',
+                    title: 'Modul Berhitung Dasar 1–20',
+                    level: 'Calistung',
+                    desc: 'Pengenalan angka, penjumlahan, dan pengurangan sederhana dengan ilustrasi mudah dipahami.',
+                    link: '',
+                    content: `
+                        <div style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#065f46;margin-bottom:6px;">Ilustrasi Garis Bilangan 0 – 10</div>
+                            <svg viewBox="0 0 380 65" style="width:100%;max-width:360px;height:auto;">
+                                <line x1="20" y1="32" x2="360" y2="32" stroke="#059669" stroke-width="3"/>
+                                <polygon points="360,26 372,32 360,38" fill="#059669"/>
+                                <circle cx="30" cy="32" r="5" fill="#047857"/><text x="30" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">0</text>
+                                <circle cx="62" cy="32" r="5" fill="#047857"/><text x="62" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1</text>
+                                <circle cx="94" cy="32" r="5" fill="#047857"/><text x="94" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">2</text>
+                                <circle cx="126" cy="32" r="5" fill="#047857"/><text x="126" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">3</text>
+                                <circle cx="158" cy="32" r="5" fill="#047857"/><text x="158" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">4</text>
+                                <circle cx="190" cy="32" r="5" fill="#2563eb"/><text x="190" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">5</text>
+                                <circle cx="222" cy="32" r="5" fill="#047857"/><text x="222" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">6</text>
+                                <circle cx="254" cy="32" r="5" fill="#047857"/><text x="254" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">7</text>
+                                <circle cx="286" cy="32" r="5" fill="#047857"/><text x="286" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">8</text>
+                                <circle cx="318" cy="32" r="5" fill="#047857"/><text x="318" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">9</text>
+                                <circle cx="350" cy="32" r="5" fill="#047857"/><text x="350" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">10</text>
+                                <path d="M94 26 Q126 6 158 26" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                                <text x="126" y="13" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">+2 langkah</text>
+                            </svg>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div style="background:#eff6ff;padding:12px;border-radius:10px;border:1px solid #bfdbfe;">
+                                <h4 style="margin:0 0 6px;color:#1d4ed8;">Penjumlahan</h4>
+                                <ul style="margin:0;padding-left:18px;font-size:13px;"><li>2 + 3 = ___</li><li>4 + 2 = ___</li><li>5 + 5 = ___</li><li>7 + 4 = ___</li></ul>
+                            </div>
+                            <div style="background:#fff7ed;padding:12px;border-radius:10px;border:1px solid #fed7aa;">
+                                <h4 style="margin:0 0 6px;color:#c2410c;">Pengurangan</h4>
+                                <ul style="margin:0;padding-left:18px;font-size:13px;"><li>6 - 2 = ___</li><li>8 - 3 = ___</li><li>10 - 4 = ___</li><li>12 - 5 = ___</li></ul>
+                            </div>
+                        </div>`,
+                    quiz: {
+                        q: 'Berapakah hasil dari 5 + 4 ?',
+                        options: ['8', '9', '10'],
+                        answer: 1
+                    }
+                },
+                {
+                    id: 'mod-3',
+                    title: 'Ringkasan Matematika SD: Pecahan & Bangun Datar',
+                    level: 'SD',
+                    desc: 'Materi inti pecahan, keliling, luas bangun datar, serta latihan soal pilihan ganda kelas 4–6 SD.',
+                    link: '',
+                    content: `
+                        <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:8px;">Ilustrasi Pecahan & Bangun Datar</div>
+                            <svg viewBox="0 0 380 100" style="width:100%;max-width:360px;height:auto;">
+                                <circle cx="55" cy="48" r="36" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                                <path d="M55 48 L55 12 A36 36 0 0 1 91 48 Z" fill="#2563eb"/>
+                                <text x="55" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">1/4 (Seperempat)</text>
+                                <rect x="135" y="20" width="56" height="56" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                                <text x="163" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">s × s</text>
+                                <text x="163" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Persegi</text>
+                                <rect x="218" y="28" width="76" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+                                <text x="256" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">p × l</text>
+                                <text x="256" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Persegi Panjang</text>
+                                <polygon points="342,22 312,74 372,74" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                                <text x="342" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Segitiga</text>
+                            </svg>
+                        </div>
+                        <div style="background:#eff6ff;border-left:4px solid #2563eb;padding:12px 14px;border-radius:10px;margin-bottom:12px;">
+                            <h4 style="margin:0 0 6px;color:#1d4ed8;">1. Konsep Pecahan</h4>
+                            <p style="margin:0;">Pecahan ditulis <strong>a / b</strong> (a = pembilang, b = penyebut). Contoh penjumlahan berpenyebut sama: 2/5 + 1/5 = <strong>3/5</strong>.</p>
+                        </div>
+                        <div style="background:#ecfdf5;border-left:4px solid #059669;padding:12px 14px;border-radius:10px;">
+                            <h4 style="margin:0 0 6px;color:#047857;">2. Rumus Keliling & Luas</h4>
+                            <ul style="margin:0;padding-left:18px;font-size:13px;">
+                                <li><strong>Persegi:</strong> K = 4 × s | L = s × s</li>
+                                <li><strong>Persegi Panjang:</strong> K = 2 × (p + l) | L = p × l</li>
+                                <li><strong>Segitiga:</strong> L = 1/2 × alas × tinggi</li>
+                            </ul>
+                        </div>`,
+                    quiz: {
+                        q: 'Sebuah persegi memiliki panjang sisi 8 cm. Berapakah luasnya?',
+                        options: ['32 cm²', '64 cm²', '16 cm²'],
+                        answer: 1
+                    }
+                },
+                {
+                    id: 'mod-4',
+                    title: 'Ebook IPAS & Bahasa Indonesia SD',
+                    level: 'SD',
+                    desc: 'Rangkuman ekosistem, tata surya, ide pokok paragraf, dan panduan menulis kalimat efektif.',
+                    link: '',
+                    content: `
+                        <div style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#065f46;margin-bottom:8px;">Diagram Alur Rantai Makanan</div>
+                            <svg viewBox="0 0 400 72" style="width:100%;max-width:380px;height:auto;">
+                                <rect x="4" y="16" width="82" height="40" rx="10" fill="#16a34a"/><text x="45" y="40" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Produsen</text>
+                                <polygon points="91,36 101,31 101,41" fill="#059669" transform="rotate(180 96 36)"/>
+                                <rect x="108" y="16" width="84" height="40" rx="10" fill="#2563eb"/><text x="150" y="40" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Konsumen I</text>
+                                <polygon points="197,36 207,31 207,41" fill="#059669" transform="rotate(180 202 36)"/>
+                                <rect x="214" y="16" width="84" height="40" rx="10" fill="#ea580c"/><text x="256" y="40" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Konsumen II</text>
+                                <polygon points="303,36 313,31 313,41" fill="#059669" transform="rotate(180 308 36)"/>
+                                <rect x="320" y="16" width="76" height="40" rx="10" fill="#7c3aed"/><text x="358" y="40" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Pengurai</text>
+                            </svg>
+                        </div>
+                        <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:12px 14px;border-radius:10px;margin-bottom:10px;">
+                            <h4 style="margin:0 0 6px;color:#0f172a;">1. Urutan Planet Tata Surya</h4>
+                            <p style="margin:0;font-size:13px;">Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus.</p>
+                        </div>
+                        <div style="background:#eff6ff;border-left:4px solid #2563eb;padding:12px 14px;border-radius:10px;">
+                            <h4 style="margin:0 0 6px;color:#1d4ed8;">2. Bahasa Indonesia: Ide Pokok</h4>
+                            <p style="margin:0;font-size:13px;">Ide pokok adalah gagasan utama yang menjadi inti pembahasan dalam suatu paragraf, biasanya terletak di kalimat utama.</p>
+                        </div>`,
+                    quiz: {
+                        q: 'Makhluk hidup yang berperan sebagai produsen dalam rantai makanan adalah...',
+                        options: ['Kelinci', 'Tumbuhan hijau', 'Elang'],
+                        answer: 1
+                    }
+                },
+                {
+                    id: 'mod-5',
+                    title: 'Modul Matematika SMP: Aljabar & Persamaan Linear',
+                    level: 'SMP',
+                    desc: 'Konsep operasi bentuk aljabar, persamaan linear satu variabel, dan pembahasan soal bertahap.',
+                    link: '',
+                    content: `
+                        <div style="background:#eef2ff;border:1.5px solid #c7d2fe;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#3730a3;margin-bottom:8px;">Visualisasi Neraca Persamaan Linear</div>
+                            <svg viewBox="0 0 360 95" style="width:100%;max-width:340px;height:auto;">
+                                <polygon points="180,42 162,84 198,84" fill="#4f46e5"/>
+                                <line x1="60" y1="42" x2="300" y2="42" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                                <rect x="45" y="14" width="90" height="26" rx="8" fill="#2563eb"/><text x="90" y="31" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">2x + 4</text>
+                                <rect x="225" y="14" width="90" height="26" rx="8" fill="#059669"/><text x="270" y="31" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">12</text>
+                                <text x="180" y="31" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="900">=</text>
+                            </svg>
+                        </div>
+                        <div style="background:#f8fafc;border-left:4px solid #4f46e5;padding:12px 14px;border-radius:10px;margin-bottom:10px;">
+                            <h4 style="margin:0 0 6px;color:#3730a3;">1. Unsur Bentuk Aljabar</h4>
+                            <p style="margin:0;font-size:13px;">Pada <strong>3x + 5</strong>: <strong>x</strong> = variabel, <strong>3</strong> = koefisien, dan <strong>5</strong> = konstanta.</p>
+                        </div>
+                        <div style="background:#ecfdf5;border:1px solid #6ee7b7;padding:12px 14px;border-radius:10px;">
+                            <h4 style="margin:0 0 6px;color:#047857;">2. Contoh Penyelesaian PLSV</h4>
+                            <p style="margin:0;font-size:13px;">2x + 4 = 12 → 2x = 12 - 4 → 2x = 8 → <strong>x = 4</strong>.</p>
+                        </div>`,
+                    quiz: {
+                        q: 'Jika 3x = 15, maka nilai x adalah...',
+                        options: ['3', '5', '12'],
+                        answer: 1
+                    }
+                },
+                {
+                    id: 'mod-6',
+                    title: 'Ebook IPA Terpadu SMP: Gerak, Gaya & Energi',
+                    level: 'SMP',
+                    desc: 'Rumus praktis fisika dasar, contoh penerapan sehari-hari, serta soal evaluasi untuk kelas 7–9 SMP.',
+                    link: '',
+                    content: `
+                        <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#1e40af;margin-bottom:8px;">Segitiga Rumus GLB & Ilustrasi Gaya Newton</div>
+                            <svg viewBox="0 0 380 110" style="width:100%;max-width:360px;height:auto;">
+                                <polygon points="90,12 22,98 158,98" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+                                <line x1="56" y1="55" x2="124" y2="55" stroke="#1d4ed8" stroke-width="2"/>
+                                <line x1="90" y1="55" x2="90" y2="98" stroke="#1d4ed8" stroke-width="2"/>
+                                <text x="90" y="46" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">s</text>
+                                <text x="64" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">v</text>
+                                <text x="116" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">t</text>
+                                <rect x="220" y="44" width="76" height="44" rx="8" fill="#059669" stroke="#065f46" stroke-width="2"/>
+                                <text x="258" y="71" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">m (kg)</text>
+                                <line x1="298" y1="66" x2="352" y2="66" stroke="#dc2626" stroke-width="4"/>
+                                <polygon points="352,58 368,66 352,74" fill="#dc2626"/>
+                                <text x="330" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">F = m × a</text>
+                            </svg>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                            <div style="background:#f8fafc;border-left:4px solid #2563eb;padding:10px 12px;border-radius:8px;font-size:13px;">
+                                <strong style="color:#1d4ed8;">1. GLB</strong><br>Rumus: <strong>v = s / t</strong><br><span style="color:#64748b;font-size:11px;">v = kecepatan, s = jarak, t = waktu</span>
+                            </div>
+                            <div style="background:#fef2f2;border-left:4px solid #dc2626;padding:10px 12px;border-radius:8px;font-size:13px;">
+                                <strong style="color:#b91c1c;">2. Hukum II Newton</strong><br>Rumus: <strong>F = m × a</strong><br><span style="color:#64748b;font-size:11px;">F = gaya, m = massa, a = percepatan</span>
+                            </div>
+                        </div>
+                        <div style="background:#ecfdf5;border:1px solid #6ee7b7;padding:12px 14px;border-radius:10px;font-size:13px;">
+                            <h4 style="margin:0 0 6px;color:#047857;">3. Energi Kinetik & Potensial</h4>
+                            <ul style="margin:0;padding-left:18px;">
+                                <li><strong>Energi Kinetik:</strong> Ek = ½ × m × v²</li>
+                                <li><strong>Energi Potensial:</strong> Ep = m × g × h</li>
+                            </ul>
+                        </div>`,
+                    quiz: {
+                        q: 'Sebuah benda bermassa 2 kg didorong dengan percepatan 3 m/s². Berapa besar gayanya?',
+                        options: ['5 N', '6 N', '8 N'],
+                        answer: 1
+                    }
+                }
+            ],
             orders: [
                 {
                     id: 'ORD-1001', date: '20 Des 2026', memberId: 'mem-1', student: 'Aisyah Putri', parent: 'Budi Santoso',
@@ -755,6 +1079,7 @@
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 cmsData = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+                if (!cmsData.modules) cmsData.modules = JSON.parse(JSON.stringify(DEFAULT_DATA.modules));
             } catch (e) { cmsData = JSON.parse(JSON.stringify(DEFAULT_DATA)); }
         }
         const saveCmsData = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
@@ -866,10 +1191,21 @@
         }
 
         // ---- CART (MEMBER ONLY) ----
+        function isMemberInCoverage() {
+            if (!currentUser || currentUser.role !== 'member') return false;
+            const mem = cmsData.members.find(m => m.id === currentUser.id);
+            if (!mem) return false;
+            const allowed = cmsData.brand.coverageAreas.map(a => a.toLowerCase());
+            return allowed.includes((mem.district || '').toLowerCase());
+        }
         function addToCart(progId) {
             if (!currentUser || currentUser.role !== 'member') {
                 showToast('Tamu tidak dapat memesan. Silakan Masuk / Daftar sebagai Member terlebih dahulu.');
                 openAuthModal('login');
+                return;
+            }
+            if (!isMemberInCoverage()) {
+                showToast('Mohon maaf, layanan tentor kami belum tersedia di wilayah Anda. Kami akan segera hadir untuk menemani perjalanan belajar Anda. Nantikan kabar baik dari kami!');
                 return;
             }
             const prog = cmsData.programs.find(p => p.id === progId);
@@ -918,6 +1254,10 @@
         }
         function submitRegistrationToWhatsApp(e) {
             e.preventDefault();
+            if (!isMemberInCoverage()) {
+                showToast('Mohon maaf, layanan tentor kami belum tersedia di wilayah Anda. Kami akan segera hadir untuk menemani perjalanan belajar Anda. Nantikan kabar baik dari kami!');
+                return;
+            }
             if (!cart.length) return showToast('Tambahkan minimal 1 paket kelas.');
             const mem = cmsData.members.find(m => m.id === currentUser.id);
             const sub = cart.reduce((s, i) => s + Number(i.promoPrice || i.price), 0);
@@ -965,17 +1305,7 @@
             e.preventDefault();
             const district = document.getElementById('reg-acc-district').value;
             const allowed = cmsData.brand.coverageAreas.map(a => a.toLowerCase());
-            if (!allowed.includes(district.toLowerCase())) {
-                const name = document.getElementById('reg-acc-name').value.trim();
-                const wa = document.getElementById('reg-acc-wa').value.trim();
-                const address = document.getElementById('reg-acc-address').value.trim();
-                showToast('Mohon maaf Anda berada di luar wilayah kerja, silahkan hubungi admin untuk info lengkapnya.');
-                const msg = `Halo Admin ${cmsData.brand.name}, saya *${name}* (${wa}) dari alamat *${address}* ingin menanyakan info pendaftaran di luar wilayah kerja.`;
-                setTimeout(() => {
-                    window.open(`https://wa.me/${cmsData.brand.waNumber}?text=${encodeURIComponent(msg)}`, '_blank');
-                }, 1200);
-                return;
-            }
+            const inCoverage = allowed.includes(district.toLowerCase());
             const username = document.getElementById('reg-acc-user').value.trim();
             if (cmsData.members.some(m => m.username === username)) return showToast('Username sudah dipakai.');
             const mem = {
@@ -990,7 +1320,11 @@
             cmsData.members.push(mem); saveCmsData();
             currentUser = { role: 'member', id: mem.id };
             closeAuthModal(); updateAuthNav(); renderProgramsGrid(); showView('member');
-            showToast('Pendaftaran Member berhasil! Anda sudah bisa memesan kelas.');
+            if (inCoverage) {
+                showToast('Pendaftaran Member berhasil! Anda dapat memesan kelas & mengakses modul gratis.');
+            } else {
+                showToast('Akun Member berhasil dibuat! Nikmati modul belajar gratis kami di tab Modul & Ebook Gratis.');
+            }
         }
 
         function openTutorAuthModal() { document.getElementById('tutor-auth-modal').classList.remove('hidden'); }
@@ -1055,6 +1389,79 @@
                             </div>` : ''}
                     </div>`;
             }).join('') : '<p class="text-sm text-slate-500">Belum ada pesanan kelas.</p>';
+            renderMemberModules();
+        }
+        function renderMemberModules() {
+            const lvl = document.getElementById('member-module-filter')?.value || 'Semua';
+            const list = (cmsData.modules || []).filter(m => lvl === 'Semua' || m.level === lvl);
+            document.getElementById('member-modules-list').innerHTML = list.length ? list.map(m => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold mb-2">${m.level}</span>
+                        <h4 class="font-heading font-bold text-sm text-slate-900">${m.title}</h4>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${m.desc}</p>
+                    </div>
+                    ${m.link
+                        ? `<a href="${m.link}" target="_blank" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold text-center inline-flex items-center justify-center gap-1.5"><i class="fa-solid fa-download"></i> Buka / Unduh Modul</a>`
+                        : `<button type="button" onclick="openModuleReader('${m.id}')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"><i class="fa-solid fa-book-open"></i> Baca Modul Gratis</button>`
+                    }
+                </div>
+            `).join('') : '<p class="text-xs text-slate-500 col-span-full">Belum ada modul untuk jenjang ini.</p>';
+        }
+        function openModuleReader(modId) {
+            const m = (cmsData.modules || []).find(x => x.id === modId);
+            if (!m) return;
+            document.getElementById('reader-mod-level').textContent = m.level;
+            document.getElementById('reader-mod-title').textContent = m.title;
+            const bodyHtml = m.content
+                ? m.content
+                : `<p>${m.desc}</p><p class="text-xs text-slate-500 mt-3">Materi lengkap dapat diunduh melalui tautan yang disediakan Admin atau dibaca langsung di halaman ini.</p>`;
+            const quizHtml = m.quiz ? `
+                <div class="mt-5 p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700"><i class="fa-solid fa-bolt"></i> Kuis Mini Interaktif</div>
+                    <div class="text-sm font-bold text-slate-900">${m.quiz.q}</div>
+                    <div class="flex flex-wrap gap-2">
+                        ${m.quiz.options.map((opt, idx) => `
+                            <button type="button" onclick="checkModuleQuiz(${idx}, ${m.quiz.answer}, this)" class="px-3.5 py-2 rounded-xl bg-white border border-indigo-200 hover:border-indigo-500 text-xs font-bold text-slate-800 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="reader-quiz-feedback" class="hidden text-xs font-bold pt-1"></div>
+                </div>
+            ` : '';
+            document.getElementById('reader-mod-content').innerHTML = `
+                <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-xs text-blue-900 mb-3">${m.desc}</div>
+                <div class="prose prose-sm max-w-none space-y-2">${bodyHtml}</div>
+                ${quizHtml}
+            `;
+            document.getElementById('module-reader-modal').dataset.modId = m.id;
+            document.getElementById('module-reader-modal').classList.remove('hidden');
+        }
+        function checkModuleQuiz(selected, answer, btn) {
+            const fb = document.getElementById('reader-quiz-feedback');
+            if (!fb) return;
+            fb.classList.remove('hidden');
+            if (selected === answer) {
+                btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 border border-emerald-600 text-xs font-bold text-white transition';
+                fb.className = 'text-xs font-bold pt-1 text-emerald-700';
+                fb.textContent = '🎉 Benar sekali! Pemahaman Anda sangat baik.';
+            } else {
+                btn.className = 'px-3.5 py-2 rounded-xl bg-red-100 border border-red-400 text-xs font-bold text-red-700 transition';
+                fb.className = 'text-xs font-bold pt-1 text-red-600';
+                fb.textContent = 'Kurang tepat, coba pelajari ilustrasi di atas lalu pilih lagi ya!';
+            }
+        }
+        function closeModuleReader() {
+            document.getElementById('module-reader-modal').classList.add('hidden');
+        }
+        function printModuleReader() {
+            const modId = document.getElementById('module-reader-modal').dataset.modId;
+            const m = (cmsData.modules || []).find(x => x.id === modId);
+            if (!m) return;
+            const win = window.open('', '', 'width=840,height=720');
+            win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${m.title}</title><style>@page{size:A4 portrait;margin:14mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{font-family:'Segoe UI',Arial,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:18px;line-height:1.6;}.sheet{max-width:740px;margin:0 auto;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;overflow:hidden;}.top{background:#0f172a;color:#fff;padding:20px 24px;border-bottom:4px solid #2563eb;}.badge{display:inline-block;background:#2563eb;color:#fff;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:6px;}h1{font-size:20px;margin:0 0 4px;}.sub{font-size:11.5px;color:#93c5fd;}.body{padding:22px 24px;}.footer{border-top:1px dashed #cbd5e1;padding:12px 24px;font-size:11px;color:#64748b;display:flex;justify-content:space-between;background:#f8fafc;}@media print{body{background:#fff;padding:0;}.sheet{border-color:#94a3b8;}}</style></head><body><div class="sheet"><div class="top"><span class="badge">${m.level}</span><h1>${m.title}</h1><div class="sub">Modul Pembelajaran Gratis — ${cmsData.brand.name} (${cmsData.brand.tagline})</div></div><div class="body">${m.content || '<p>' + m.desc + '</p>'}</div><div class="footer"><span>${cmsData.brand.name}</span><span>WhatsApp: ${cmsData.brand.waDisplay}</span></div></div><script>window.onload=function(){setTimeout(function(){window.print();window.close();},300);}<\/script></body></html>`);
+            win.document.close();
         }
         function saveMemberProfile(e) {
             e.preventDefault();
@@ -1151,27 +1558,37 @@
                         </select>
                     </td>
                     <td class="py-3 pr-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${o.status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${o.status}</span></td>
-                    <td class="py-3 text-right">
-                        <div class="flex items-center justify-end gap-1.5">
-                            ${o.status === 'Lunas' ? `<button onclick="openReceiptModal('${o.id}')" title="Lihat & Cetak Kuitansi" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 text-xs font-bold"><i class="fa-solid fa-print"></i></button>` : ''}
-                            <select onchange="updateOrderStatus('${o.id}', this.value)" class="px-2 py-1 rounded-lg border border-slate-300 text-xs bg-white">
-                                <option value="Menunggu Pembayaran" ${o.status === 'Menunggu Pembayaran' ? 'selected' : ''}>Menunggu</option>
-                                <option value="Lunas" ${o.status === 'Lunas' ? 'selected' : ''}>Lunas</option>
-                            </select>
-                            <button onclick="deleteAdminItem('orders','${o.id}')" class="text-red-500 ml-1"><i class="fa-solid fa-trash text-xs"></i></button>
-                        </div>
+                    <td class="py-3 text-right whitespace-nowrap space-x-1.5">
+                        ${o.status === 'Lunas'
+                            ? `<button onclick="openReceiptModal('${o.id}')" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold">Kuitansi</button>`
+                            : `<button onclick="updateOrderStatus('${o.id}','Lunas')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">Set Lunas</button>`
+                        }
+                        <button onclick="deleteAdminItem('orders','${o.id}')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold" title="Hapus"><i class="fa-solid fa-trash"></i></button>
                     </td>
                 </tr>
             `).join('');
 
-            document.getElementById('adm-tutors-list').innerHTML = cmsData.tutors.map(t => `
-                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex justify-between items-center"><div><div class="font-bold text-sm">${t.name}</div><div class="text-xs text-slate-500">${t.subject} • user: <code>${t.username}</code></div></div><button onclick="deleteAdminItem('tutors','${t.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></div>
-            `).join('');
+            document.getElementById('adm-members-tbody').innerHTML = cmsData.members.map(m => {
+                const inCov = cmsData.brand.coverageAreas.map(a => a.toLowerCase()).includes((m.district || '').toLowerCase());
+                return `
+                <tr><td class="py-3 pr-3"><strong>${m.name}</strong><div class="text-xs text-slate-500">${m.wa}</div></td><td class="py-3 pr-3">${m.username}</td><td class="py-3 pr-3"><span class="px-2 py-0.5 rounded ${inCov ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} text-xs font-bold">${m.district}${inCov ? '' : ' (Luar Area)'}</span></td><td class="py-3 pr-3 text-xs">${m.address}</td><td class="py-3 text-right"><button onclick="deleteAdminItem('members','${m.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></td></tr>`;
+            }).join('');
 
-            document.getElementById('sched-tutor-id').innerHTML = cmsData.tutors.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-
-            document.getElementById('adm-members-tbody').innerHTML = cmsData.members.map(m => `
-                <tr><td class="py-3 pr-3"><strong>${m.name}</strong><div class="text-xs text-slate-500">${m.wa}</div></td><td class="py-3 pr-3">${m.username}</td><td class="py-3 pr-3"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-xs font-bold">${m.district}</span></td><td class="py-3 pr-3 text-xs">${m.address}</td><td class="py-3 text-right"><button onclick="deleteAdminItem('members','${m.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></td></tr>
+            document.getElementById('adm-modules-list').innerHTML = (cmsData.modules || []).map(m => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">${m.level}</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="editAdminModule('${m.id}')" class="text-blue-600 hover:text-blue-800" title="Edit Modul"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+                                <button onclick="deleteAdminItem('modules','${m.id}')" class="text-red-500 hover:text-red-700" title="Hapus Modul"><i class="fa-solid fa-trash text-xs"></i></button>
+                            </div>
+                        </div>
+                        <div class="font-bold text-sm text-slate-900">${m.title}</div>
+                        <p class="text-xs text-slate-500 mt-1">${m.desc}</p>
+                        ${m.link ? `<a href="${m.link}" target="_blank" class="text-[11px] text-blue-600 hover:underline mt-1 inline-block truncate max-w-full">${m.link}</a>` : ''}
+                    </div>
+                </div>
             `).join('');
 
             document.getElementById('adm-programs-list').innerHTML = cmsData.programs.map(p => `
@@ -1252,6 +1669,48 @@
                 desc: document.getElementById('promo-desc').value.trim()
             });
             e.target.reset(); saveCmsData(); renderPublicView(); renderAdminView(); showToast('Promo ditambahkan.');
+        }
+        function saveAdminModule(e) {
+            e.preventDefault();
+            if (!cmsData.modules) cmsData.modules = [];
+            const id = document.getElementById('mod-edit-id').value;
+            const payload = {
+                title: document.getElementById('mod-title').value.trim(),
+                level: document.getElementById('mod-level').value,
+                link: document.getElementById('mod-link').value.trim(),
+                desc: document.getElementById('mod-desc').value.trim()
+            };
+            if (id) {
+                const idx = cmsData.modules.findIndex(m => m.id === id);
+                if (idx !== -1) cmsData.modules[idx] = { ...cmsData.modules[idx], ...payload };
+                showToast('Modul berhasil diperbarui.');
+            } else {
+                cmsData.modules.unshift({ id: 'mod-' + Date.now(), ...payload });
+                showToast('Modul baru berhasil ditambahkan.');
+            }
+            resetModuleForm(); saveCmsData(); renderAdminView();
+        }
+        function editAdminModule(id) {
+            const m = (cmsData.modules || []).find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('mod-edit-id').value = m.id;
+            document.getElementById('mod-title').value = m.title;
+            document.getElementById('mod-level').value = m.level;
+            document.getElementById('mod-link').value = m.link || '';
+            document.getElementById('mod-desc').value = m.desc;
+            document.getElementById('adm-mod-form-title').textContent = 'Edit Modul / Ebook';
+            document.getElementById('adm-mod-submit-btn').textContent = 'Simpan Perubahan';
+            document.getElementById('adm-mod-cancel-btn').classList.remove('hidden');
+        }
+        function resetModuleForm() {
+            document.getElementById('mod-edit-id').value = '';
+            document.getElementById('mod-title').value = '';
+            document.getElementById('mod-level').value = 'Calistung';
+            document.getElementById('mod-link').value = '';
+            document.getElementById('mod-desc').value = '';
+            document.getElementById('adm-mod-form-title').textContent = 'Tambah Modul / Ebook Gratis';
+            document.getElementById('adm-mod-submit-btn').textContent = 'Simpan Modul';
+            document.getElementById('adm-mod-cancel-btn').classList.add('hidden');
         }
         function deleteAdminItem(col, id) {
             cmsData[col] = cmsData[col].filter(x => x.id !== id);
