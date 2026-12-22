@@ -2,24 +2,29 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>MITRA EDUCATION - Teman Belajar, Mitra Meraih Prestasi</title>
-    <!-- Tailwind CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Website Resmi & Admin CMS - SOCIA ACADEMY</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <!-- Google Fonts: Poppins (Heading) & Nunito (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
+        :root {
+            --color-primary: #6D28D9;
+            --color-secondary: #FBBF24;
+            --color-bg: #FFFDF5;
         }
-        .font-heading {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFFDF5;
+            color: #3B0764;
+        }
+        .font-heading, h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
         }
         .safe-bottom {
             padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
@@ -30,62 +35,116 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #FFFDF5;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #D8B4FE;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: #6D28D9;
         }
+        /* Animasi Ceria */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(10px); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.75; transform: scale(1.05); }
+        }
+        .animate-float-slow { animation: floatSlow 4s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 4.5s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulseGlow 5s ease-in-out infinite; }
+        .hover-lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(109, 40, 217, 0.15); }
     </style>
 </head>
-<body class="antialiased selection:bg-blue-600 selection:text-white pb-20 md:pb-0">
+<body class="antialiased selection:bg-[#6D28D9] selection:text-[#FDE047] pb-20 md:pb-0">
 
     <!-- ==========================================
          NAVBAR (DESKTOP & MOBILE HEADER)
     =========================================== -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-purple-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
                 <!-- Brand Logo -->
                 <a href="#beranda" class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-amber-400 shadow-md shadow-blue-600/20 shrink-0">
-                        <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 flex items-center justify-center shadow-md shadow-purple-200 border border-amber-200 shrink-0 p-1">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Socia Academy">
+                            <defs>
+                                <linearGradient id="logoBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0b66b2"/>
+                                    <stop offset="100%" stop-color="#083a73"/>
+                                </linearGradient>
+                                <linearGradient id="logoGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#4fd18b"/>
+                                    <stop offset="100%" stop-color="#1e9c5a"/>
+                                </linearGradient>
+                                <linearGradient id="logoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffd147"/>
+                                    <stop offset="100%" stop-color="#f59e0b"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Lengkungan Emas -->
+                            <path d="M22 44 C38 14, 72 10, 92 24" fill="none" stroke="url(#logoGold)" stroke-width="3.2" stroke-linecap="round"/>
+                            <!-- Bintang Keemasan -->
+                            <path d="M98 6 L101 16 L111 19 L101 22 L98 32 L95 22 L85 19 L95 16 Z" fill="url(#logoGold)"/>
+                            <!-- Topi Toga -->
+                            <path d="M31 35 L52 28 L66 35 L55 41 L31 35 Z" fill="url(#logoBlue)"/>
+                            <path d="M38 38 L52 43 L60 39 L59 45 L51 47 L38 43 Z" fill="url(#logoBlue)"/>
+                            <path d="M35 37 L35 49" stroke="url(#logoGold)" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="35" cy="51" r="2.6" fill="url(#logoGold)"/>
+                            <!-- Sosok Biru (Kiri) -->
+                            <circle cx="51" cy="52" r="9.5" fill="url(#logoBlue)"/>
+                            <path d="M20 56 C36 62, 50 61, 61 52 L89 28 C91 26, 94 28, 92 31 L63 72 L60 99 C55 86, 46 72, 20 56 Z" fill="url(#logoBlue)"/>
+                            <!-- Sosok Hijau (Kanan) -->
+                            <circle cx="80" cy="61" r="8" fill="url(#logoGreen)"/>
+                            <path d="M63 97 C64 78, 70 67, 79 68 C86 69, 94 64, 99 56 C100 66, 93 77, 81 80 C74 82, 68 88, 63 97 Z" fill="url(#logoGreen)"/>
+                            <!-- Buku Terbuka (Lapisan Hijau) -->
+                            <path d="M18 93 C34 86, 49 90, 59 102 C50 94, 35 90, 22 96 Z" fill="url(#logoGreen)"/>
+                            <path d="M102 93 C86 86, 71 90, 61 102 C70 94, 85 90, 98 96 Z" fill="url(#logoGreen)"/>
+                            <!-- Buku Terbuka (Lapisan Biru) -->
+                            <path d="M11 104 C29 94, 46 98, 60 112 C46 102, 29 99, 13 108 Z" fill="url(#logoBlue)"/>
+                            <path d="M109 104 C91 94, 74 98, 60 112 C74 102, 91 99, 107 108 Z" fill="url(#logoBlue)"/>
+                        </svg>
                     </div>
                     <div class="min-w-0">
-                        <div id="nav-brand-name" class="font-heading font-extrabold text-base sm:text-lg text-slate-900 tracking-tight truncate">MITRA EDUCATION</div>
-                        <div id="nav-brand-tagline" class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Teman Belajar, Mitra Meraih Prestasi</div>
+                        <div id="nav-brand-name" class="font-heading font-extrabold text-base sm:text-lg text-[#4C1D95] tracking-tight truncate">SOCIA ACADEMY</div>
+                        <div id="nav-brand-tagline" class="text-[11px] sm:text-xs font-bold text-[#D97706] truncate">Learning Together, Growing Together</div>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
-                    <a href="#beranda" class="hover:text-blue-600 transition">Beranda</a>
-                    <a href="#program" class="hover:text-blue-600 transition">Kelas & Paket</a>
-                    <a href="#jadwal" class="hover:text-blue-600 transition">Jadwal</a>
-                    <a href="#promo" class="hover:text-blue-600 transition">Promo</a>
-                    <a href="#lokasi" class="hover:text-blue-600 transition">Lokasi & Kontak</a>
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-[#4C1D95]/80">
+                    <a href="#beranda" class="hover:text-[#7C3AED] transition">Beranda</a>
+                    <a href="#program" class="hover:text-[#7C3AED] transition">Kelas & Paket</a>
+                    <a href="#jadwal" class="hover:text-[#7C3AED] transition">Jadwal</a>
+                    <a href="#promo" class="hover:text-[#7C3AED] transition">Promo</a>
+                    <a href="#lokasi" class="hover:text-[#7C3AED] transition">Lokasi & Kontak</a>
                 </nav>
 
                 <!-- Action Buttons -->
                 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                     <!-- Cart Button -->
-                    <button onclick="openCartModal()" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition" aria-label="Keranjang">
+                    <button onclick="openCartModal()" class="relative p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#6D28D9] border border-amber-200 transition" aria-label="Keranjang">
                         <i class="fa-solid fa-cart-shopping text-base sm:text-lg"></i>
-                        <span id="cart-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+                        <span id="cart-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#F59E0B] text-white text-[11px] font-extrabold flex items-center justify-center shadow">0</span>
                     </button>
 
                     <!-- Auth / Account Button -->
                     <div id="auth-nav-area" class="flex items-center gap-2">
-                        <button onclick="openAuthModal('login')" class="px-3 sm:px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                        <button onclick="openAuthModal('login')" class="px-3 sm:px-4 py-2 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-bold shadow-md shadow-purple-200 transition flex items-center gap-2">
                             <i class="fa-solid fa-right-to-bracket"></i>
                             <span class="hidden sm:inline">Masuk / Daftar</span>
                             <span class="sm:hidden">Masuk</span>
                         </button>
-                        <button onclick="openAdminAuthModal()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5" title="Portal Khusus Admin">
-                            <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                        <button onclick="openAdminAuthModal()" class="px-3 py-2 rounded-full bg-[#FBBF24] hover:bg-[#F59E0B] text-[#3B0764] text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5" title="Portal Khusus Admin">
+                            <i class="fa-solid fa-shield-halved"></i>
                             <span class="hidden sm:inline">Admin</span>
                         </button>
                     </div>
@@ -98,62 +157,162 @@
          HALAMAN PUBLIK (TAMU & CUSTOMER)
     =========================================== -->
     <main id="public-view">
-        <!-- HERO SECTION -->
-        <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white">
-            <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <!-- HERO SECTION (Cheerful Sunny Yellow & Playful Purple) -->
+        <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-[#FFFDF5] via-[#FEF9C3]/55 to-[#F3E8FF]/65 text-[#3B0764]">
+            <div class="absolute inset-0 opacity-25 pointer-events-none" style="background-image: radial-gradient(#FBBF24 1.2px, transparent 1.2px); background-size: 26px 26px;"></div>
+            <!-- Elemen Dekoratif Animasi Mengambang -->
+            <div class="hidden sm:block absolute top-12 left-8 text-[#F59E0B]/60 text-3xl animate-float-slow pointer-events-none">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="hidden sm:block absolute bottom-16 left-1/3 text-[#7C3AED]/40 text-4xl animate-float-reverse pointer-events-none">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="hidden lg:block absolute top-16 right-10 text-[#F59E0B]/50 text-4xl animate-float-reverse pointer-events-none">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div class="hidden lg:block absolute bottom-12 right-1/4 text-[#7C3AED]/35 text-3xl animate-float-slow pointer-events-none">
+                <i class="fa-solid fa-pencil"></i>
+            </div>
+            <!-- Glow Latar -->
+            <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#FDE047]/45 blur-3xl animate-pulse-glow pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#C084FC]/30 blur-3xl animate-pulse-glow pointer-events-none"></div>
+
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
                 <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                    <div class="lg:col-span-7 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs sm:text-sm font-semibold mb-5">
-                            <i class="fa-solid fa-sparkles"></i>
-                            <span id="hero-slogan-badge">Teman Belajar, Mitra Meraih Prestasi</span>
+                    <!-- KOLOM KIRI: Kartu Statistik & Ilustrasi Buku -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- Ilustrasi SVG Ceria: Belajar Bersama -->
+                        <div class="flex justify-center lg:justify-start">
+                            <svg viewBox="0 0 360 130" class="w-full max-w-sm h-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi Belajar Bersama Socia Academy">
+                                <!-- Lingkaran dekoratif -->
+                                <circle cx="180" cy="68" r="56" fill="#FDE047" opacity="0.45" class="animate-pulse-glow"/>
+                                <circle cx="72" cy="42" r="10" fill="#7C3AED" opacity="0.8" class="animate-float-slow"/>
+                                <circle cx="292" cy="36" r="8" fill="#F59E0B" opacity="0.9" class="animate-float-reverse"/>
+                                <polygon points="306,82 312,92 300,92" fill="#7C3AED" opacity="0.7" class="animate-float-slow"/>
+                                <!-- Buku Terbuka -->
+                                <g class="animate-float-slow" style="transform-origin: 180px 82px;">
+                                    <path d="M115 92 C140 80, 162 84, 180 96 C198 84, 220 80, 245 92 L245 58 C220 46, 198 50, 180 62 C162 50, 140 46, 115 58 Z" fill="#FFFFFF" stroke="#6D28D9" stroke-width="3" stroke-linejoin="round"/>
+                                    <line x1="180" y1="62" x2="180" y2="96" stroke="#6D28D9" stroke-width="2.5"/>
+                                    <line x1="129" y1="66" x2="165" y2="69" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="129" y1="76" x2="160" y2="78" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                                    <line x1="195" y1="69" x2="231" y2="66" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                                    <line x1="199" y1="78" x2="231" y2="76" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                                </g>
+                                <!-- Toga & Bintang Kecil di Atas Buku -->
+                                <g class="animate-float-reverse" style="transform-origin: 180px 30px;">
+                                    <polygon points="180,14 212,26 180,38 148,26" fill="#FBBF24" stroke="#6D28D9" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <rect x="166" y="34" width="28" height="9" rx="4" fill="#6D28D9"/>
+                                    <line x1="212" y1="26" x2="212" y2="42" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+                                    <circle cx="212" cy="44" r="3" fill="#7C3AED"/>
+                                </g>
+                                <!-- Label kecil -->
+                                <rect x="122" y="102" width="116" height="22" rx="11" fill="#7C3AED"/>
+                                <text x="180" y="117" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="10" font-weight="700">Fun &amp; Smart Class</text>
+                            </svg>
                         </div>
-                        <h1 id="hero-headline" class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.16] mb-5">
-                            Raih Prestasi Akademik Terbaik Bersama Mitra Education
-                        </h1>
-                        <p id="hero-subheadline" class="text-blue-100 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-                            Pendampingan belajar interaktif khusus jenjang Calistung (Baca Tulis Hitung), SD, dan SMP. Tersedia layanan <strong>Kelas Reguler (maksimal 8 siswa per kelas)</strong> maupun <strong>Home Visit (tentor datang ke rumah siswa)</strong>.
-                        </p>
-                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                            <a href="#program" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-book-open"></i> Lihat Paket Kelas
-                            </a>
-                            <button onclick="openWaConsult()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2">
-                                <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i> Konsultasi Gratis
-                            </button>
-                        </div>
-                    </div>
 
-                    <!-- Highlight Stats Card -->
-                    <div class="lg:col-span-5">
-                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="bg-white/90 backdrop-blur-md border-2 border-purple-100 rounded-3xl p-6 sm:p-8 shadow-xl shadow-purple-100/60">
                             <div class="flex items-center justify-between mb-6">
                                 <div>
-                                    <p class="text-xs font-semibold uppercase tracking-wider text-blue-200">Kepercayaan Orang Tua</p>
-                                    <h3 class="font-heading text-xl font-bold text-white">Hasil Nyata & Terukur</h3>
+                                    <p class="text-xs font-extrabold uppercase tracking-wider text-[#D97706]">Kepercayaan Orang Tua</p>
+                                    <h3 class="font-heading text-xl font-extrabold text-[#4C1D95]">Hasil Nyata & Terukur</h3>
                                 </div>
-                                <div class="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center">
+                                <div class="w-12 h-12 rounded-2xl bg-[#FEF08A] text-[#6D28D9] flex items-center justify-center shadow-sm">
                                     <i class="fa-solid fa-award text-2xl"></i>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-4">
-                                <div class="bg-slate-900/40 rounded-2xl p-4 border border-white/10">
-                                    <div id="stat-1-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-amber-400">1.250+</div>
-                                    <div id="stat-1-label" class="text-xs text-blue-100 mt-1">Alumni Lulus Sekolah Favorit</div>
+                                <div class="bg-purple-50/70 rounded-2xl p-4 border border-purple-100">
+                                    <div id="stat-1-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#6D28D9]">1.250+</div>
+                                    <div id="stat-1-label" class="text-xs font-semibold text-slate-600 mt-1">Alumni Lulus Sekolah Favorit</div>
                                 </div>
-                                <div class="bg-slate-900/40 rounded-2xl p-4 border border-white/10">
-                                    <div id="stat-2-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-emerald-400">98%</div>
-                                    <div id="stat-2-label" class="text-xs text-blue-100 mt-1">Tingkat Kepuasan Wali Murid</div>
+                                <div class="bg-amber-50/90 rounded-2xl p-4 border border-amber-200/70">
+                                    <div id="stat-2-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#D97706]">98%</div>
+                                    <div id="stat-2-label" class="text-xs font-semibold text-slate-600 mt-1">Tingkat Kepuasan Wali Murid</div>
                                 </div>
-                                <div class="bg-slate-900/40 rounded-2xl p-4 border border-white/10">
-                                    <div id="stat-3-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-sky-300">Maks 8</div>
-                                    <div id="stat-3-label" class="text-xs text-blue-100 mt-1">Siswa per Kelas Kecil</div>
+                                <div class="bg-amber-50/90 rounded-2xl p-4 border border-amber-200/70">
+                                    <div id="stat-3-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#D97706]">Maks 8</div>
+                                    <div id="stat-3-label" class="text-xs font-semibold text-slate-600 mt-1">Siswa per Kelas Kecil</div>
                                 </div>
-                                <div class="bg-slate-900/40 rounded-2xl p-4 border border-white/10">
-                                    <div id="stat-4-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-white">4.9/5</div>
-                                    <div id="stat-4-label" class="text-xs text-blue-100 mt-1">Rating Tentor & Layanan</div>
+                                <div class="bg-purple-50/70 rounded-2xl p-4 border border-purple-100">
+                                    <div id="stat-4-val" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#6D28D9]">4.9/5</div>
+                                    <div id="stat-4-label" class="text-xs font-semibold text-slate-600 mt-1">Rating Tentor & Layanan</div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- KOLOM KANAN: Ilustrasi Anak Belajar Ceria -->
+                    <div class="lg:col-span-5 flex justify-center items-center">
+                        <div class="relative w-full max-w-md">
+                            <!-- Blob Kuning Ceria seperti referensi -->
+                            <div class="absolute inset-2 rounded-[45%_55%_60%_40%/50%_45%_55%_50%] bg-[#FACC15] opacity-90 blur-[1px] pointer-events-none"></div>
+                            <svg viewBox="0 0 420 420" class="relative w-full h-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi Anak-Anak Belajar Ceria">
+                                <!-- Lingkaran Dasar -->
+                                <circle cx="210" cy="210" r="170" fill="#FEF08A" opacity="0.35"/>
+                                <circle cx="210" cy="215" r="140" fill="#FFFFFF" opacity="0.25"/>
+                                
+                                <!-- Dekorasi Mengambang -->
+                                <g class="animate-float-slow">
+                                    <circle cx="88" cy="112" r="16" fill="#7C3AED"/>
+                                    <text x="88" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="14" font-weight="800">A</text>
+                                </g>
+                                <g class="animate-float-reverse">
+                                    <circle cx="336" cy="108" r="18" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+                                    <text x="336" y="114" text-anchor="middle" fill="#6D28D9" font-family="Poppins, sans-serif" font-size="14" font-weight="800">123</text>
+                                </g>
+                                <g class="animate-float-slow">
+                                    <path d="M350 220 L354 230 L364 234 L354 238 L350 248 L346 238 L336 234 L346 230 Z" fill="#7C3AED"/>
+                                </g>
+                                <g class="animate-float-reverse">
+                                    <path d="M68 232 L71 240 L79 243 L71 246 L68 254 L65 246 L57 243 L65 240 Z" fill="#FFFFFF"/>
+                                </g>
+
+                                <!-- Anak 1 (Kiri - Perempuan Ceria) -->
+                                <g class="animate-float-slow" style="transform-origin: 145px 250px;">
+                                    <path d="M98 320 C98 258, 122 238, 150 238 C178 238, 200 258, 200 320 Z" fill="#7C3AED" stroke="#3B0764" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M134 239 L150 256 L166 239" fill="#FEF08A" stroke="#3B0764" stroke-width="3" stroke-linejoin="round"/>
+                                    <circle cx="108" cy="182" r="20" fill="#3B0764"/>
+                                    <circle cx="192" cy="182" r="20" fill="#3B0764"/>
+                                    <circle cx="150" cy="192" r="40" fill="#FDE2C4" stroke="#3B0764" stroke-width="4"/>
+                                    <path d="M111 184 C118 152, 182 152, 189 184 C172 174, 156 178, 148 168 C138 178, 124 176, 111 184 Z" fill="#3B0764"/>
+                                    <circle cx="136" cy="195" r="4.5" fill="#3B0764"/>
+                                    <circle cx="164" cy="195" r="4.5" fill="#3B0764"/>
+                                    <circle cx="126" cy="204" r="5" fill="#F472B6" opacity="0.45"/>
+                                    <circle cx="174" cy="204" r="5" fill="#F472B6" opacity="0.45"/>
+                                    <path d="M139 208 Q150 220 161 208" fill="none" stroke="#3B0764" stroke-width="3.5" stroke-linecap="round"/>
+                                    <path d="M118 278 L184 278 L192 320 L110 320 Z" fill="#FFFFFF" stroke="#3B0764" stroke-width="3.5" stroke-linejoin="round"/>
+                                    <line x1="151" y1="278" x2="151" y2="320" stroke="#3B0764" stroke-width="3"/>
+                                    <line x1="126" y1="292" x2="144" y2="292" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="158" y1="292" x2="176" y2="292" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Anak 2 (Kanan - Laki-laki Pintar) -->
+                                <g class="animate-float-reverse" style="transform-origin: 275px 250px;">
+                                    <path d="M218 320 C218 258, 240 238, 270 238 C300 238, 322 258, 322 320 Z" fill="#FFFFFF" stroke="#3B0764" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M262 242 L278 242 L274 282 L270 290 L266 282 Z" fill="#F59E0B" stroke="#3B0764" stroke-width="2.5"/>
+                                    <circle cx="270" cy="192" r="40" fill="#FDE2C4" stroke="#3B0764" stroke-width="4"/>
+                                    <path d="M229 185 C232 146, 306 144, 311 185 C295 170, 268 172, 248 178 C240 180, 234 182, 229 185 Z" fill="#3B0764"/>
+                                    <circle cx="255" cy="194" r="10" fill="none" stroke="#6D28D9" stroke-width="3"/>
+                                    <circle cx="285" cy="194" r="10" fill="none" stroke="#6D28D9" stroke-width="3"/>
+                                    <line x1="265" y1="194" x2="275" y2="194" stroke="#6D28D9" stroke-width="3"/>
+                                    <circle cx="255" cy="194" r="3.5" fill="#3B0764"/>
+                                    <circle cx="285" cy="194" r="3.5" fill="#3B0764"/>
+                                    <path d="M260 212 Q270 222 280 212" fill="none" stroke="#3B0764" stroke-width="3.5" stroke-linecap="round"/>
+                                    <g transform="translate(298, 262) rotate(-25)">
+                                        <rect x="0" y="0" width="12" height="44" rx="3" fill="#7C3AED" stroke="#3B0764" stroke-width="3"/>
+                                        <polygon points="0,0 12,0 6,-12" fill="#FDE2C4" stroke="#3B0764" stroke-width="2.5"/>
+                                    </g>
+                                </g>
+
+                                <!-- Meja Belajar Depan -->
+                                <rect x="64" y="318" width="292" height="22" rx="11" fill="#FFFFFF" stroke="#3B0764" stroke-width="4"/>
+                                <rect x="92" y="340" width="236" height="10" rx="5" fill="#7C3AED"/>
+                                
+                                <!-- Badge Ceria -->
+                                <rect x="130" y="362" width="160" height="30" rx="15" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2.5"/>
+                                <text x="210" y="382" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="12" font-weight="700">Belajar Jadi Seru!</text>
+                            </svg>
                         </div>
                     </div>
                 </div>
@@ -163,40 +322,22 @@
         <!-- KEUNGGULAN -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-chalkboard-user text-lg"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base">Kelas Reguler & Home Visit</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Tersedia kelas reguler (maksimal 8 siswa/kelas) dan layanan privat Home Visit (tentor datang ke rumah siswa).</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-file-lines text-lg"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base">Laporan Perkembangan Bulanan</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Orang tua dapat memantau kemajuan belajar dan nilai anak secara berkala.</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-purple-100 flex items-start gap-4 hover-lift">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-[#D97706] flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-ticket text-lg"></i>
                     </div>
                     <div>
-                        <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base">Gratis Biaya Pendaftaran</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Promo spesial bebas biaya pendaftaran khusus untuk 10 pendaftar pertama.</p>
+                        <h3 class="font-heading font-bold text-[#4C1D95] text-sm sm:text-base">Gratis Biaya Pendaftaran</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Promo spesial bebas biaya pendaftaran khusus untuk 10 pendaftar pertama.</p>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-purple-100 flex items-start gap-4 hover-lift">
+                    <div class="w-11 h-11 rounded-xl bg-purple-100 text-[#7C3AED] flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-gift text-lg"></i>
                     </div>
                     <div>
-                        <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base">Komisi Ajak Teman</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Daftar akun customer dan bagikan kode referral Anda untuk mendapatkan komisi menarik.</p>
+                        <h3 class="font-heading font-bold text-[#4C1D95] text-sm sm:text-base">Komisi Ajak Teman</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Daftar akun customer dan bagikan kode referral Anda untuk mendapatkan komisi menarik.</p>
                     </div>
                 </div>
             </div>
@@ -206,14 +347,14 @@
         <section id="program" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                 <div>
-                    <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Program Bimbingan</span>
-                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Pilihan Paket Kelas</h2>
-                    <p class="text-sm text-slate-500 mt-1">Khusus jenjang Calistung (Baca Tulis Hitung), SD, dan SMP.</p>
+                    <span class="text-[#D97706] font-extrabold text-xs uppercase tracking-wider">Program Bimbingan</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#4C1D95] mt-1">Pilihan Paket Kelas</h2>
+                    <p class="text-sm text-slate-600 mt-1">Khusus jenjang Calistung (Baca Tulis Hitung), SD, dan SMP.</p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
                     <div class="relative flex-1 sm:w-56">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                        <input id="program-search" type="text" oninput="renderProgramsGrid()" placeholder="Cari paket kelas..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-blue-600">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400 text-xs"></i>
+                        <input id="program-search" type="text" oninput="renderProgramsGrid()" placeholder="Cari paket kelas..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-purple-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-[#7C3AED]">
                     </div>
                 </div>
             </div>
@@ -226,16 +367,16 @@
         </section>
 
         <!-- JADWAL BELAJAR -->
-        <section id="jadwal" class="bg-white border-y border-slate-200/80 py-16 sm:py-20">
+        <section id="jadwal" class="bg-white border-y border-purple-100 py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                     <div>
-                        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Jadwal Terkini</span>
-                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Jadwal Belajar Mingguan</h2>
-                        <p class="text-sm text-slate-500 mt-1">Pilih waktu belajar yang paling nyaman untuk putra-putri Anda.</p>
+                        <span class="text-[#D97706] font-extrabold text-xs uppercase tracking-wider">Jadwal Terkini</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#4C1D95] mt-1">Jadwal Belajar Mingguan</h2>
+                        <p class="text-sm text-slate-600 mt-1">Pilih waktu belajar yang paling nyaman untuk putra-putri Anda.</p>
                     </div>
                     <div>
-                        <select id="schedule-filter-level" onchange="renderSchedulesSection()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-[#2563EB]">
+                        <select id="schedule-filter-level" onchange="renderSchedulesSection()" class="px-3.5 py-2.5 rounded-xl border border-purple-200 bg-amber-50 text-xs sm:text-sm font-bold text-[#4C1D95] focus:outline-none focus:border-[#7C3AED]">
                             <option value="Semua">Semua Jenjang</option>
                             <option value="Calistung">Calistung</option>
                             <option value="SD">SD</option>
@@ -245,10 +386,10 @@
                 </div>
 
                 <!-- Desktop Table -->
-                <div class="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="hidden md:block bg-white rounded-2xl border border-purple-100 overflow-hidden shadow-sm">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                            <tr class="bg-amber-50 border-b border-purple-100 text-xs font-bold text-[#4C1D95] uppercase tracking-wider">
                                 <th class="py-4 px-5">Hari & Jam</th>
                                 <th class="py-4 px-5">Jenjang</th>
                                 <th class="py-4 px-5">Mata Pelajaran / Fokus</th>
@@ -268,62 +409,85 @@
         <!-- PROMO & VOUCHER -->
         <section id="promo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-amber-600 font-bold text-xs uppercase tracking-wider">Penawaran Spesial</span>
-                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Promo & Voucher Belajar</h2>
-                <p class="text-sm text-slate-500 mt-2">Salin atau klaim kode promo di bawah ini untuk mendapatkan potongan biaya pendaftaran langsung di keranjang.</p>
+                <span class="text-[#D97706] font-extrabold text-xs uppercase tracking-wider">Penawaran Spesial</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#4C1D95] mt-1">Promo & Voucher Belajar</h2>
+                <p class="text-sm text-slate-600 mt-2">Salin atau klaim kode promo di bawah ini untuk mendapatkan potongan biaya pendaftaran langsung di keranjang.</p>
             </div>
             <div id="promos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
 
         <!-- LOKASI & KONTAK -->
-        <section id="lokasi" class="bg-slate-100/80 border-t border-slate-200 py-16 sm:py-20">
+        <section id="lokasi" class="bg-purple-50/50 border-t border-purple-100 py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-5 space-y-6">
                         <div>
-                            <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Hubungi Kami</span>
-                            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Lokasi & Kontak Resmi</h2>
+                            <span class="text-[#D97706] font-extrabold text-xs uppercase tracking-wider">Hubungi Kami</span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#4C1D95] mt-1">Lokasi & Kontak Resmi</h2>
                             <p id="about-description" class="text-sm text-slate-600 mt-2 leading-relaxed">
-                                Kunjungi ruang belajar Mitra Education yang nyaman dan kondusif atau hubungi admin kami melalui WhatsApp untuk konsultasi jadwal dan program belajar.
+                                Kunjungi ruang belajar Socia Academy yang nyaman dan kondusif atau hubungi admin kami melalui WhatsApp untuk konsultasi jadwal dan program belajar.
                             </p>
                         </div>
 
-                        <div class="space-y-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="space-y-4 bg-white p-6 rounded-2xl border border-purple-100 shadow-sm">
+                            <!-- Alamat Lengkap -->
                             <div class="flex items-start gap-3.5">
-                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                <div class="w-10 h-10 rounded-xl bg-purple-100 text-[#7C3AED] flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-location-dot"></i>
                                 </div>
                                 <div>
-                                    <div class="text-xs font-bold text-slate-400 uppercase">Alamat Bimbel</div>
-                                    <div id="contact-address" class="text-sm font-medium text-slate-800 mt-0.5">RT.46/RW.23, Sawahan, Banaran, Kec. Galur, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta 55661</div>
-                                    <a href="https://maps.app.goo.gl/syzXdj7MXjd4GrWM8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 mt-1.5">
+                                    <div class="text-xs font-bold text-[#7C3AED] uppercase">Alamat Lengkap</div>
+                                    <div id="contact-address" class="text-sm font-semibold text-[#4C1D95] mt-0.5 leading-relaxed">RT.46/RW.23, Sawahan, Banaran, Kec. Galur, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta 55661</div>
+                                    <a href="https://maps.app.goo.gl/syzXdj7MXjd4GrWM8" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#D97706] hover:underline mt-1.5">
                                         <i class="fa-solid fa-map-location-dot"></i> Buka di Google Maps
                                     </a>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-3.5">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+
+                            <!-- WhatsApp Admin -->
+                            <div class="flex items-start gap-3.5 pt-4 border-t border-purple-50">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
                                 </div>
                                 <div>
-                                    <div class="text-xs font-bold text-slate-400 uppercase">WhatsApp Admin</div>
-                                    <div id="contact-wa-display" class="text-sm font-medium text-slate-800 mt-0.5">0881-8533-628</div>
+                                    <div class="text-xs font-bold text-[#7C3AED] uppercase">WhatsApp Admin</div>
+                                    <div id="contact-wa-display" class="text-sm font-bold text-[#4C1D95] mt-0.5">0881-8533-628</div>
+                                    <button type="button" onclick="openWaConsult()" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:underline mt-1">
+                                        <i class="fa-regular fa-comment-dots"></i> Hubungi / Konsultasi Sekarang
+                                    </button>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-3.5">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+
+                            <!-- Instagram -->
+                            <div class="flex items-start gap-3.5 pt-4 border-t border-purple-50">
+                                <div class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-instagram text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-[#7C3AED] uppercase">Instagram Resmi</div>
+                                    <a id="contact-ig-link" href="https://instagram.com/socia.academy" target="_blank" class="text-sm font-bold text-[#4C1D95] hover:text-pink-600 mt-0.5 inline-flex items-center gap-1.5 transition">
+                                        <span id="contact-ig-display">@socia.academy</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                    </a>
+                                    <div class="text-xs text-slate-500 mt-0.5">Ikuti info kelas, tips belajar & promo terbaru</div>
+                                </div>
+                            </div>
+
+                            <!-- Jam Operasional -->
+                            <div class="flex items-start gap-3.5 pt-4 border-t border-purple-50">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 text-[#D97706] flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-clock"></i>
                                 </div>
                                 <div>
-                                    <div class="text-xs font-bold text-slate-400 uppercase">Jam Operasional</div>
-                                    <div id="contact-hours" class="text-sm font-medium text-slate-800 mt-0.5">Senin - Sabtu, 08.00 - 19.00 WIB</div>
+                                    <div class="text-xs font-bold text-[#7C3AED] uppercase">Jam Operasional</div>
+                                    <div id="contact-hours" class="text-sm font-semibold text-[#4C1D95] mt-0.5">Senin - Sabtu, 08.00 - 19.00 WIB</div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="lg:col-span-7">
-                        <div class="bg-white p-2 rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="bg-white p-2 rounded-3xl border border-purple-100 shadow-sm overflow-hidden">
                             <iframe id="contact-map-iframe" class="w-full h-72 sm:h-96 rounded-2xl border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=RT.46%2FRW.23%2C+Sawahan%2C+Banaran%2C+Galur%2C+Kulon+Progo%2C+Daerah+Istimewa+Yogyakarta+55661&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
                         </div>
                     </div>
@@ -332,13 +496,16 @@
         </section>
 
         <!-- FOOTER -->
-        <footer class="bg-slate-900 text-slate-300 py-12">
+        <footer class="bg-[#4C1D95] text-purple-100 py-12">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="text-center md:text-left">
-                <div class="text-xs text-slate-500 text-center md:text-right space-y-1">
-                    <div>&copy; <span id="current-year">2026</span> <span id="footer-copy-name">MITRA EDUCATION</span>. Seluruh hak cipta dilindungi.</div>
+                    <div id="footer-brand-name" class="font-heading font-extrabold text-lg text-white">SOCIA ACADEMY</div>
+                    <div id="footer-brand-tagline" class="text-xs text-[#FDE047] mt-1 font-bold">Learning Together, Growing Together</div>
+                </div>
+                <div class="text-xs text-purple-200 text-center md:text-right space-y-1">
+                    <div>&copy; <span id="current-year">2026</span> <span id="footer-copy-name">SOCIA ACADEMY</span>. Seluruh hak cipta dilindungi.</div>
                     <div>
-                        <button onclick="openAdminAuthModal()" class="text-slate-500 hover:text-amber-400 transition underline decoration-dotted">Login Khusus Admin</button>
+                        <button onclick="openAdminAuthModal()" class="text-[#FDE047] hover:text-white transition underline decoration-dotted">Login Khusus Admin</button>
                     </div>
                 </div>
             </div>
@@ -392,7 +559,7 @@
                     <div id="cust-ref-balance" class="font-heading text-2xl font-extrabold text-emerald-800 mt-2">Rp 0</div>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">Ajak teman Anda mendaftar di Mitra Education menggunakan kode referral di atas. Saat pembayaran teman Anda berstatus <strong>Lunas</strong>, komisi akan otomatis masuk ke saldo Anda.</p>
+            <p class="text-sm text-slate-600">Ajak teman Anda mendaftar di Socia Academy menggunakan kode referral di atas. Saat pembayaran teman Anda berstatus <strong>Lunas</strong>, komisi akan otomatis masuk ke saldo Anda.</p>
         </div>
 
         <!-- Tab: Profile -->
@@ -609,6 +776,10 @@
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Komisi Referral per Murid (Rp)</label>
                         <input id="set-comm" type="number" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                     </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Instagram (tanpa @)</label>
+                        <input id="set-ig" type="text" placeholder="mis: socia.academy" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lengkap</label>
@@ -755,20 +926,20 @@
     <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2"></div>
 
     <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 flex items-center justify-around pt-2 safe-bottom shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-        <a href="#beranda" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-600 hover:text-blue-600">
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-purple-100 flex items-center justify-around pt-2 safe-bottom shadow-[0_-4px_20px_rgba(109,40,217,0.08)]">
+        <a href="#beranda" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-bold text-[#4C1D95] hover:text-[#7C3AED]">
             <i class="fa-solid fa-house text-base"></i><span>Beranda</span>
         </a>
-        <a href="#program" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-600 hover:text-blue-600">
+        <a href="#program" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-bold text-[#4C1D95] hover:text-[#7C3AED]">
             <i class="fa-solid fa-book-open text-base"></i><span>Kelas</span>
         </a>
-        <a href="#jadwal" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-600 hover:text-blue-600">
+        <a href="#jadwal" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-bold text-[#4C1D95] hover:text-[#7C3AED]">
             <i class="fa-solid fa-calendar-days text-base"></i><span>Jadwal</span>
         </a>
-        <a href="#promo" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-600 hover:text-blue-600">
+        <a href="#promo" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-bold text-[#4C1D95] hover:text-[#7C3AED]">
             <i class="fa-solid fa-tags text-base"></i><span>Promo</span>
         </a>
-        <button onclick="openCartModal()" class="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-600 hover:text-blue-600">
+        <button onclick="openCartModal()" class="flex flex-col items-center gap-1 text-[10px] font-bold text-[#4C1D95] hover:text-[#7C3AED]">
             <i class="fa-solid fa-cart-shopping text-base"></i><span>Keranjang</span>
         </button>
     </nav>
@@ -781,13 +952,14 @@
 
         const DEFAULT_CMS_DATA = {
             brand: {
-                name: 'MITRA EDUCATION',
-                tagline: 'Teman Belajar, Mitra Meraih Prestasi',
+                name: 'SOCIA ACADEMY',
+                tagline: 'Learning Together, Growing Together',
                 waNumber: '628818533628',
                 waDisplay: '0881-8533-628',
+                instagram: 'socia.academy',
                 address: 'RT.46/RW.23, Sawahan, Banaran, Kec. Galur, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta 55661',
                 hours: 'Senin - Sabtu, 08.00 - 19.00 WIB',
-                heroHeadline: 'Raih Prestasi Akademik Terbaik Bersama Mitra Education',
+                heroHeadline: 'Raih Prestasi Akademik Terbaik Bersama Socia Academy',
                 heroSubheadline: 'Pendampingan belajar interaktif khusus jenjang Calistung (Baca Tulis Hitung), SD, dan SMP. Tersedia layanan Kelas Reguler (maksimal 8 siswa per kelas) maupun Home Visit (tentor datang ke rumah siswa).',
                 stat1Val: '1.250+',
                 stat1Label: 'Alumni Lulus Sekolah Favorit',
@@ -912,6 +1084,10 @@
             setTxt('contact-address', b.address);
             setTxt('contact-wa-display', b.waDisplay);
             setTxt('contact-hours', b.hours);
+            const igHandle = (b.instagram || 'socia.academy').replace(/^@/, '');
+            setTxt('contact-ig-display', '@' + igHandle);
+            const igLink = document.getElementById('contact-ig-link');
+            if (igLink) igLink.href = 'https://instagram.com/' + igHandle;
             setTxt('footer-brand-name', b.name);
             setTxt('footer-brand-tagline', b.tagline);
             setTxt('footer-copy-name', b.name);
@@ -931,7 +1107,7 @@
             const categories = ['Semua', 'Calistung', 'SD', 'SMP'];
             container.innerHTML = categories.map(cat => {
                 const active = selectedLevel === cat;
-                return `<button onclick="setProgramFilter('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${active ? 'bg-blue-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">${cat}</button>`;
+                return `<button onclick="setProgramFilter('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition ${active ? 'bg-[#7C3AED] text-white shadow-sm' : 'bg-white border border-purple-200 text-[#4C1D95] hover:bg-amber-50'}">${cat}</button>`;
             }).join('');
         }
 
@@ -957,24 +1133,24 @@
             }
 
             grid.innerHTML = list.map(p => `
-                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                <div class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">${p.level}</span>
-                            ${p.badge ? `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">${p.badge}</span>` : ''}
+                            <span class="px-3 py-1 rounded-full bg-purple-100 text-[#6D28D9] text-[11px] font-bold">${p.level}</span>
+                            ${p.badge ? `<span class="px-3 py-1 rounded-full bg-[#FDE047] text-[#3B0764] text-[11px] font-extrabold">${p.badge}</span>` : ''}
                         </div>
-                        <h3 class="font-heading text-lg font-extrabold text-slate-900">${p.name}</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">${p.desc}</p>
-                        <div class="mt-4 pt-4 border-t border-slate-100">
+                        <h3 class="font-heading text-lg font-extrabold text-[#4C1D95]">${p.name}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${p.desc}</p>
+                        <div class="mt-4 pt-4 border-t border-purple-50">
                             <div class="text-xs text-slate-400 line-through">${formatRupiah(p.price)}</div>
-                            <div class="font-heading text-2xl font-extrabold text-blue-700">${formatRupiah(p.promoPrice)}</div>
+                            <div class="font-heading text-2xl font-extrabold text-[#7C3AED]">${formatRupiah(p.promoPrice)}</div>
                             <div class="text-[11px] text-slate-500">${p.unit || '/ bulan'}</div>
                         </div>
-                        <ul class="mt-4 space-y-2 text-xs text-slate-600">
-                            ${(p.features || []).map(f => `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i><span>${f}</span></li>`).join('')}
+                        <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                            ${(p.features || []).map(f => `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-[#F59E0B] mt-0.5"></i><span>${f}</span></li>`).join('')}
                         </ul>
                     </div>
-                    <button onclick="addToCart('${p.id}')" class="mt-6 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                    <button onclick="addToCart('${p.id}')" class="mt-6 w-full py-3 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm shadow-purple-200">
                         <i class="fa-solid fa-cart-plus"></i> Tambah ke Keranjang
                     </button>
                 </div>
@@ -1017,15 +1193,15 @@
             const grid = document.getElementById('promos-grid');
             if (!grid) return;
             grid.innerHTML = cmsData.promos.map(pr => `
-                <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-3xl p-6 flex flex-col justify-between">
+                <div class="bg-gradient-to-br from-white to-[#FEF9C3] border border-amber-200 rounded-3xl p-6 flex flex-col justify-between shadow-sm">
                     <div>
-                        <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-[11px] font-bold">Hemat ${formatRupiah(pr.amount)}</span>
-                        <h3 class="font-heading text-lg font-extrabold text-slate-900 mt-3">${pr.title}</h3>
+                        <span class="px-3 py-1 rounded-full bg-[#FBBF24] text-[#3B0764] text-[11px] font-extrabold">Hemat ${formatRupiah(pr.amount)}</span>
+                        <h3 class="font-heading text-lg font-extrabold text-[#4C1D95] mt-3">${pr.title}</h3>
                         <p class="text-xs sm:text-sm text-slate-600 mt-1">${pr.desc}</p>
                     </div>
-                    <div class="mt-5 flex items-center justify-between bg-white px-4 py-2.5 rounded-xl border border-amber-200 border-dashed">
-                        <span class="font-mono font-bold text-amber-700 text-sm">${pr.code}</span>
-                        <button onclick="claimPromo('${pr.code}')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Klaim</button>
+                    <div class="mt-5 flex items-center justify-between bg-white px-4 py-2.5 rounded-xl border border-purple-200 border-dashed">
+                        <span class="font-mono font-bold text-[#6D28D9] text-sm">${pr.code}</span>
+                        <button onclick="claimPromo('${pr.code}')" class="px-3 py-1.5 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold">Klaim</button>
                     </div>
                 </div>
             `).join('');
@@ -1431,6 +1607,8 @@
             document.getElementById('set-tagline').value = cmsData.brand.tagline;
             document.getElementById('set-wa').value = cmsData.brand.waNumber;
             document.getElementById('set-comm').value = cmsData.brand.referralCommission || 50000;
+            const setIgEl = document.getElementById('set-ig');
+            if (setIgEl) setIgEl.value = (cmsData.brand.instagram || 'socia.academy').replace(/^@/, '');
             document.getElementById('set-address').value = cmsData.brand.address;
             document.getElementById('set-admin-user').value = cmsData.admin.username;
         }
@@ -1542,6 +1720,8 @@
             cmsData.brand.tagline = document.getElementById('set-tagline').value.trim();
             cmsData.brand.waNumber = document.getElementById('set-wa').value.trim();
             cmsData.brand.referralCommission = Number(document.getElementById('set-comm').value);
+            const setIgEl = document.getElementById('set-ig');
+            if (setIgEl) cmsData.brand.instagram = setIgEl.value.trim().replace(/^@/, '') || 'socia.academy';
             cmsData.brand.address = document.getElementById('set-address').value.trim();
             cmsData.admin.username = document.getElementById('set-admin-user').value.trim();
             const np = document.getElementById('set-admin-pass').value;
